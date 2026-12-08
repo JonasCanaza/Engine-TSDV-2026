@@ -4,20 +4,23 @@
 
 namespace Tile
 {
-	class Tile : public Sprite::Sprite
+	class ENGINE_API Tile
 	{
 	private:
 		unsigned int id = 0;
 		bool isWalkable = false;
+		Sprite::Sprite* sprite = nullptr;
 
 	public:
-		Tile(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation = nullptr);
+		Tile(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Animation::Animation* animation = nullptr);
 
 		int GetId();
 		bool GetIsSolid();
+		Sprite::Sprite* GetSprite();
 
 		void SetId(int newId);
 		void SetIsWalkable(bool newValue);
+		void SetSprite(Sprite::Sprite* sprite);
 
 		~Tile();
 	};

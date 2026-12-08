@@ -43,6 +43,7 @@ namespace Entity
 #pragma warning(pop)
 
 	public:
+		Entity(glm::mat4 globalTRS);
 		Entity(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, const std::vector<float>& vertices, const std::vector<unsigned int>& indexes);
 
 		void Color(float newR, float newG, float newB, float newA);

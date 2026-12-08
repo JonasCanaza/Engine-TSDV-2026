@@ -2,9 +2,9 @@
 
 namespace Tile
 {
-	Tile::Tile(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation) : Sprite::Sprite(globalTRS, color, renderer, textImporter, path, width, height, format, animation)
+	Tile::Tile(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Animation::Animation* animation)
 	{
-
+		sprite = new Sprite::Sprite(globalTRS, color, renderer, texture, uvs, animation);
 	}
 
 	int Tile::GetId()
@@ -17,6 +17,11 @@ namespace Tile
 		return isWalkable;
 	}
 
+	Sprite::Sprite* Tile::GetSprite()
+	{
+		return sprite;
+	}
+
 	void Tile::SetId(int newId)
 	{
 		this->id = newId;
@@ -27,8 +32,13 @@ namespace Tile
 		this->isWalkable = newValue;
 	}
 
+	void Tile::SetSprite(Sprite::Sprite* newSprite)
+	{
+		sprite = newSprite;
+	}
+
 	Tile::~Tile()
 	{
-
+		delete sprite;
 	}
 }

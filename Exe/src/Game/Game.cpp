@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "Modules/Input/input.h"
+#include "Modules/Tilemap/tilemap.h"
 
 namespace Game
 {
@@ -55,6 +56,10 @@ namespace Game
 
 		idleAnimation->RunAnimation();
 
+		Tilemap::Tilemap* tilemap = new Tilemap::Tilemap(glm::mat4(1.0f), renderer);
+		tilemap->ImportTilemap("res/tilemap.tmx", "res/tilemap_packed.png", textImporter);
+
+		entities.push_back(tilemap);
 		entities.push_back(playerSprite);
 		entities.push_back(rockSprite);
 	}

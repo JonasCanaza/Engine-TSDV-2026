@@ -50,6 +50,13 @@ namespace Sprite
 		this->animation = animation;
 	}
 
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Animation::Animation* animation) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs), rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
+	{
+		this->texture = texture;
+
+		this->animation = animation;
+	}
+
 	void Sprite::SetUVs(float uvs[])
 	{
 		renderer->UpdateVBO(model.VBO, GetUVUpdatedVBO(uvs));
@@ -63,8 +70,8 @@ namespace Sprite
 		{
 			for (int i = 0; i < 4; i++)
 			{
-				auxVec[7 + i * 9] = uvs[i];
-				auxVec[8 + i * 9] = uvs[i + 1];
+				auxVec[7 + i * 9] = uvs[i * 2];
+				auxVec[8 + i * 9] = uvs[i * 2 + 1];
 			}
 		}
 

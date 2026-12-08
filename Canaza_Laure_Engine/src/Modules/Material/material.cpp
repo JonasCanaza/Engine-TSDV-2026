@@ -43,6 +43,10 @@ namespace Material
 		}
 
 		shader = new ShaderProgram::ShaderProgram(renderer,vertexShaderSource, fragmentShaderSource);
+
+		modelLocation = renderer->CreateUniformLocation(shader->GetId(), "model");
+		viewLocation = renderer->CreateUniformLocation(shader->GetId(), "view");
+		projectionLocation = renderer->CreateUniformLocation(shader->GetId(), "projection");
 	}
 
 	ShaderProgram::ShaderProgram* Material::GetShader()

@@ -2,6 +2,11 @@
 
 namespace Entity2D
 {
+	Entity2D::Entity2D(glm::mat4 globalTRS) : Entity(globalTRS)
+	{
+
+	}
+
 	Entity2D::Entity2D(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, const std::vector<float>& vertices, const std::vector<unsigned int>& indexes, const char* vertexShaderSource, const char* fragmentShaderSource) : Entity(globalTRS, color, renderer, vertices, indexes)
 	{
 		if (vertexShaderSource != nullptr && fragmentShaderSource != nullptr)
