@@ -118,6 +118,12 @@ namespace Entity
 		}
 	}
 
+	void Entity::SetGlobalTRS(glm::mat4 newTrs)
+	{
+		this->globalTRS = newTrs;
+		CalculateAABB();
+	}
+
 	//Overrides every other axis rotation
 	void Entity::RotationZ(float angle)
 	{
@@ -141,6 +147,11 @@ namespace Entity
 		return AABBExtents;
 	}
 
+	glm::mat4 Entity::GetGlobalTRS()
+	{
+		return globalTRS;
+	}
+
 	Vec3::Vec3 Entity::GetPosition()
 	{
 		return Vec3::Vec3(translation.x, translation.y, translation.z);
@@ -162,6 +173,11 @@ namespace Entity
 
 		globalTRS = identity;
 
+		CalculateAABB();
+	}
+
+	void Entity::CalculateAABB()
+	{
 		float minX = std::numeric_limits<float>().max();
 		float minY = std::numeric_limits<float>().max();
 		float minZ = std::numeric_limits<float>().max();

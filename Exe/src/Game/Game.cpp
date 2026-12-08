@@ -57,6 +57,7 @@ namespace Game
 		idleAnimation->RunAnimation();
 
 		Tilemap::Tilemap* tilemap = new Tilemap::Tilemap(glm::mat4(1.0f), renderer);
+		tilemap->Translate(100.f, 100.f, 0.f);
 		tilemap->ImportTilemap("res/tilemap.tmx", "res/tilemap_packed.png", textImporter);
 
 		entities.push_back(tilemap);

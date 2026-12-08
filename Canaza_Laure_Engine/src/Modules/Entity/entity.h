@@ -16,6 +16,7 @@ namespace Entity
 	private:
 
 		void UpdateTRS();
+		void CalculateAABB();
 
 	protected:
 		Renderer::Renderer* renderer = nullptr;
@@ -60,10 +61,13 @@ namespace Entity
 		void Translation(float x, float y, float z);
 		void RotationZ(float rotation);
 		void Rotation(float x, float y, float z, float w);
+		void SetGlobalTRS(glm::mat4 newTrs);
 		void Scale(float x, float y, float z);
 
 		Vec3::Vec3 GetAABBPos();
 		Vec3::Vec3 GetAABBSize();
+
+		glm::mat4 GetGlobalTRS();
 
 		Vec3::Vec3 GetPosition();
 

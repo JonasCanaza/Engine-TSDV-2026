@@ -61,6 +61,8 @@ namespace Tilemap
 
 						sprite->Translation(x * tileWidth + tileWidth * 0.5f, y * tileHeight + tileHeight * 0.5f, 0.f);
 						sprite->Scale(tileWidth, tileHeight, 1.f);
+						sprite->SetGlobalTRS(globalTRS * sprite->GetGlobalTRS());
+
 						sprite->Draw();
 					}
 				}
