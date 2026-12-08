@@ -15,8 +15,10 @@ namespace Sprite
 		AnimationFrame::AnimationFrame* currentFrame = nullptr;
 
 	public:
-		Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation = nullptr);
+		Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation = nullptr, float uvs[] = nullptr);
 
+		void SetUVs(float uvs[]);
+		const std::vector<float> GetUVUpdatedVBO(float uvs[]);
 		void AddFrame(float framePosX, float framePosY, float frameWidth, float frameHeight, float textWidth, float textHeight, float durationInSeconds, bool loops);
 		void ChangeSprite(AnimationFrame::AnimationFrame* animationFrame);
 		void ChangeAnimation(Animation::Animation* newAnimation);

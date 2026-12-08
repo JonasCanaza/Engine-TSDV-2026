@@ -26,4 +26,7 @@ namespace Exceptions
 
 	EngineInitFailed::EngineInitFailed(std::string message) : Exception(message) {}
 	EngineInitFailed::~EngineInitFailed() {}
+
+	ImportTilemapFailed::ImportTilemapFailed(std::string message) : Exception(message) {}
+	ImportTilemapFailed::~ImportTilemapFailed() {}
 }

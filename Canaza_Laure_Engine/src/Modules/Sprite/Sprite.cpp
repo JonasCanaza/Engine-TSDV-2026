@@ -43,11 +43,32 @@ namespace Sprite
 2,3,0
 	};
 
-	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation) : Entity2D(globalTRS, color, renderer, rectangleVerticesObj, rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation, float uvs[]) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs), rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
 	{
 		texture = textImporter->ImportTexture(path, width, height, format);
 
 		this->animation = animation;
+	}
+
+	void Sprite::SetUVs(float uvs[])
+	{
+		renderer->UpdateVBO(model.VBO, GetUVUpdatedVBO(uvs));
+	}
+
+	const std::vector<float> Sprite::GetUVUpdatedVBO(float uvs[])
+	{
+		std::vector<float> auxVec = std::vector<float>(rectangleVerticesObj);
+
+		if (uvs != nullptr)
+		{
+			for (int i = 0; i < 4; i++)
+			{
+				auxVec[7 + i * 9] = uvs[i];
+				auxVec[8 + i * 9] = uvs[i + 1];
+			}
+		}
+
+		return auxVec;
 	}
 
 	void Sprite::AddFrame(float framePosX, float framePosY, float frameWidth, float frameHeight, float textWidth, float textHeight, float durationInSeconds, bool loops)
