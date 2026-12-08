@@ -9,6 +9,7 @@
 #include "Flipper.h"
 #include "Modules/Animation/animation.h"
 #include "Modules/Sprite/Sprite.h"
+#include "Modules/Tilemap/tilemap.h"
 #include "Vec3.h"
 
 namespace Game
@@ -19,6 +20,7 @@ namespace Game
 		std::vector<Entity::Entity*> entities;
 		Star* star = nullptr;
 		Flipper* flipper = nullptr;
+		Tilemap::Tilemap* tilemap = nullptr;
 
 		const float playerSpeed = 300;
 

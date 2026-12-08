@@ -41,6 +41,8 @@ namespace Tilemap
 
 		void ImportTilemap(std::string tilemapXML, const char* newTexturePath, TextureImporter::TextureImporter* textureImporter);
 
+		bool CheckCollision(Entity* entity);
+
 		~Tilemap();
 	};
 }

@@ -12,7 +12,7 @@ namespace Tile
 		return id;
 	}
 
-	bool Tile::GetIsSolid()
+	bool Tile::GetIsWalkable()
 	{
 		return isWalkable;
 	}

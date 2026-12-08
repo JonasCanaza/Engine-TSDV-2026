@@ -236,6 +236,58 @@ namespace Tilemap
 		}
 	}
 
+	bool Tilemap::CheckCollision(Entity* entity)
+	{
+		Vec3::Vec3 entityAABBPosition = entity->GetAABBPos();
+		Vec3::Vec3 entityAABBExtents = entity->GetAABBSize();
+		Vec3::Vec3 tilemapPosition = GetPosition();
+
+		entityAABBPosition = entityAABBPosition - tilemapPosition;
+
+		int leftTile = static_cast<int>((entityAABBPosition.x - entityAABBExtents.x) / tileWidth);
+		int rightTile = static_cast<int>((entityAABBPosition.x + entityAABBExtents.x) / tileWidth);
+		int topTile = static_cast<int>((entityAABBPosition.y - entityAABBExtents.y) / tileHeight);
+		int bottomTile = static_cast<int>((entityAABBPosition.y + entityAABBExtents.y) / tileHeight);
+
+		if (leftTile < 0)
+		{
+			leftTile = 0;
+		}
+
+		if (rightTile >= static_cast<int>(gridWidth))
+		{
+			rightTile = gridWidth - 1;
+		}
+
+		if (topTile < 0)
+		{
+			topTile = 0;
+		}
+
+		if (bottomTile >= static_cast<int>(gridHeight))
+		{
+			bottomTile = gridHeight - 1;
+		}
+
+		for (int i = leftTile; i <= rightTile; i++)
+		{
+			for (int j = topTile; j <= bottomTile; j++)
+			{
+				for (int k = 0; k < tileGrid.size(); k++)
+				{
+					Tile::Tile* tile = tileGrid[k][j][i];
+
+					if (tile != nullptr && !tileGrid[k][j][i]->GetIsWalkable())
+					{
+						return true;
+					}
+				}
+			}
+		}
+
+		return false;
+	}
+
 	Tilemap::~Tilemap()
 	{
 		for (int i = 0; i < tileGrid.size(); i++)

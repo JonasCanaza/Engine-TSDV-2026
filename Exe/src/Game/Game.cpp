@@ -3,7 +3,6 @@
 #include <iostream>
 
 #include "Modules/Input/input.h"
-#include "Modules/Tilemap/tilemap.h"
 
 namespace Game
 {
@@ -59,6 +58,8 @@ namespace Game
 		Tilemap::Tilemap* tilemap = new Tilemap::Tilemap(glm::mat4(1.0f), renderer);
 		tilemap->Translate(100.f, 100.f, 0.f);
 		tilemap->ImportTilemap("res/tilemap.tmx", "res/tilemap_packed.png", textImporter);
+
+		this->tilemap = tilemap;
 
 		entities.push_back(tilemap);
 		entities.push_back(playerSprite);
@@ -157,7 +158,7 @@ namespace Game
 	{
 		for (int i = 0; i < entities.size(); i++)
 		{
-			if (entities[i] == entity)
+			if (entities[i] == entity || entities[i] == tilemap)
 			{
 				continue;
 			}
@@ -208,12 +209,22 @@ namespace Game
 
 		for (int i = 0; i < steps; i++)
 		{
-			entity->Translate(stepSize.x, stepSize.y, stepSize.z);
+			entity->Translate(stepSize.x, 0.f, 0.f);
+
+			if (tilemap->CheckCollision(entity))
+			{
+				entity->Translate(-stepSize.x, 0.f, 0.f);
+			}
+
+			entity->Translate(0.f, stepSize.y, 0.f);
+
+			if (tilemap->CheckCollision(entity))
+			{
+				entity->Translate(0.f, -stepSize.y, 0.f);
+			}
 
 			CollisionManager::CollisionSide collision = CollisionManager::CollisionSide::None;
-
 			isPlayerCollidingRock = CheckEntityCollision(entity, collision);
-
 			collisionSide = collision;
 		}
 	}
@@ -222,7 +233,7 @@ namespace Game
 	{
 		for (int i = 0; i < entities.size(); i++)
 		{
-			if (entities[i] == entity)
+			if (entities[i] == entity || entities[i] == tilemap)
 			{
 				continue;
 			}

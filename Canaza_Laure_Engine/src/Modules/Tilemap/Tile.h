@@ -15,7 +15,7 @@ namespace Tile
 		Tile(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Animation::Animation* animation = nullptr);
 
 		int GetId();
-		bool GetIsSolid();
+		bool GetIsWalkable();
 		Sprite::Sprite* GetSprite();
 
 		void SetId(int newId);
