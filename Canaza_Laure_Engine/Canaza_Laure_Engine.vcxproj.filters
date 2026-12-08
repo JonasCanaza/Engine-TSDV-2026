@@ -52,6 +52,9 @@
     <Filter Include="src\Modules\CollisionManager">
       <UniqueIdentifier>{f7dd201d-2ba2-43b5-b297-29536adaf057}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\Modules\Tilemap">
+      <UniqueIdentifier>{ba5b866c-0fe5-4a59-9f5d-2d9a76e07abd}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Exceptions\exceptions.cpp">
@@ -101,6 +104,9 @@
     </ClCompile>
     <ClCompile Include="src\Vec3.cpp">
       <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Modules\Tilemap\tile.cpp">
+      <Filter>src\Modules\Tilemap</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -166,6 +172,9 @@
     </ClInclude>
     <ClInclude Include="src\Vec3.h">
       <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Modules\Tilemap\tile.h">
+      <Filter>src\Modules\Tilemap</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
