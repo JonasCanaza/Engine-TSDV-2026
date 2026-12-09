@@ -16,7 +16,7 @@ namespace Game
 		idleAnimation = new Animation::Animation();
 		idleAnimation->AddFrame(0.f, 0.f, 35.f, 41.f, 646, 473, 10.75f, true);
 
-		Sprite::Sprite* playerSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/Spritesheets/Knuckles_Sprite_Sheet.png", 646, 473, ColorFormat::ColorFormat::RGBA, idleAnimation);
+		Sprite::Sprite* playerSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/Spritesheets/Knuckles_Sprite_Sheet.png", 646, 473, ColorFormat::ColorFormat::RGBA, idleAnimation);
 		playerSprite->Scale(100.0f, 100.0f, 1.0f);
 		playerSprite->Translation(900.0f, 300.0f, 0.0f);
 
@@ -24,7 +24,7 @@ namespace Game
 		rockIdleAnimation->AddFrame(75.f, 15.f, 84.f, 65.f, 244, 207, 10.75f, true);
 		rockIdleAnimation->RunAnimation();
 
-		Sprite::Sprite* rockSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/Spritesheets/Rock.png", 244, 207, ColorFormat::ColorFormat::RGB, rockIdleAnimation);
+		Sprite::Sprite* rockSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/Spritesheets/Rock.png", 244, 207, ColorFormat::ColorFormat::RGB, rockIdleAnimation);
 		rockSprite->Translation(1200.0f, 300.0f, 0.0f);
 
 		rockSprite->Scale(100.0f, 100.0f, 1.0f);
@@ -58,7 +58,7 @@ namespace Game
 		Tilemap::Tilemap* tilemap = new Tilemap::Tilemap(glm::mat4(1.0f), renderer);
 		tilemap->Translate(100.f, 100.f, 0.f);
 		tilemap->Scale(5.f,5.f,1.f);
-		tilemap->ImportTilemap("res/tilemap.tmx", "res/tilemap_packed.png", textImporter);
+		tilemap->ImportTilemap("res/raw/tilemap.tmx", "res/assets/tilemap_packed.png", textImporter);
 
 		this->tilemap = tilemap;
 
