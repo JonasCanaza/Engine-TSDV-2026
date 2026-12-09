@@ -17,9 +17,11 @@ namespace Entity2D
 		{
 			this->material = new Material::Material(renderer);
 		}
+	}
 
-		this->vertices = vertices;
-		this->indexes = indexes;
+	Entity2D::Entity2D(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, const std::vector<float>& vertices, const std::vector<unsigned int>& indexes, std::string vertexShaderSourcePath, std::string fragmentShaderSourcePath) : Entity(globalTRS, color, renderer, vertices, indexes)
+	{
+		this->material = new Material::Material(renderer, vertexShaderSourcePath, fragmentShaderSourcePath);
 	}
 
 	Entity2D::Entity2D(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, const std::vector<float>& vertices, const std::vector<unsigned int>& indexes, Material::Material* material) : Entity(globalTRS, color, renderer, vertices, indexes)

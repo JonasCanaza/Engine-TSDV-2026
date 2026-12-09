@@ -75,5 +75,14 @@ namespace Exceptions
 		ImportTilemapFailed(std::string message);
 		~ImportTilemapFailed();
 	};
+
+	class ENGINE_API FailedToReadShaderSource : public Exception
+	{
+	private:
+
+	public:
+		FailedToReadShaderSource(std::string message);
+		~FailedToReadShaderSource();
+	};
 }
 

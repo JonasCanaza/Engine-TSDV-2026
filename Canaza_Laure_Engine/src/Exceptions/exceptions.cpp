@@ -29,4 +29,7 @@ namespace Exceptions
 
 	ImportTilemapFailed::ImportTilemapFailed(std::string message) : Exception(message) {}
 	ImportTilemapFailed::~ImportTilemapFailed() {}
+
+	FailedToReadShaderSource::FailedToReadShaderSource(std::string message) : Exception(message) {}
+	FailedToReadShaderSource::~FailedToReadShaderSource() {}
 }

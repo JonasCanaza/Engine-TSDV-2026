@@ -16,7 +16,10 @@ namespace Sprite
 
 	public:
 		Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation = nullptr, float uvs[] = nullptr);
+		Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Material::Material* material, Animation::Animation* animation = nullptr, float uvs[] = nullptr);
+
 		Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Animation::Animation* animation = nullptr);
+		Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Material::Material* material, Animation::Animation* animation = nullptr);
 
 		void SetUVs(float uvs[]);
 		const std::vector<float> GetUVUpdatedVBO(float uvs[]);

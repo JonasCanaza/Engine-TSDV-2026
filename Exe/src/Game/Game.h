@@ -12,6 +12,10 @@
 #include "Modules/Tilemap/tilemap.h"
 #include "Vec3.h"
 
+#include <string>
+
+using namespace std;
+
 namespace Game
 {
 	class Game : public BaseGame::BaseGame
@@ -23,6 +27,9 @@ namespace Game
 		Tilemap::Tilemap* tilemap = nullptr;
 
 		const float playerSpeed = 300;
+
+		Material::Material* triangleInversorMaterial;
+		Material::Material* textureInversorMaterial;
 
 		Sprite::Sprite* player;
 		Sprite::Sprite* rock;

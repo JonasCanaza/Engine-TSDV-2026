@@ -46,14 +46,24 @@ namespace Sprite
 	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation, float uvs[]) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs), rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
 	{
 		texture = textImporter->ImportTexture(path, width, height, format);
+		this->animation = animation;
+	}
 
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Material::Material* material, Animation::Animation* animation, float uvs[]) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs), rectangleIndexesObj, material)
+	{
+		texture = textImporter->ImportTexture(path, width, height, format);
 		this->animation = animation;
 	}
 
 	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Animation::Animation* animation) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs), rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
 	{
 		this->texture = texture;
+		this->animation = animation;
+	}
 
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Material::Material* material, Animation::Animation* animation) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs), rectangleIndexesObj, material)
+	{
+		this->texture = texture;
 		this->animation = animation;
 	}
 
