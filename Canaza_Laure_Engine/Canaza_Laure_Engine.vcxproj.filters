@@ -52,6 +52,12 @@
     <Filter Include="src\Modules\CollisionManager">
       <UniqueIdentifier>{f7dd201d-2ba2-43b5-b297-29536adaf057}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\Modules\Tilemap">
+      <UniqueIdentifier>{ba5b866c-0fe5-4a59-9f5d-2d9a76e07abd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Tinyxml2">
+      <UniqueIdentifier>{5dd74a51-b396-44d0-bc0a-7f93b79598d6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Exceptions\exceptions.cpp">
@@ -101,6 +107,15 @@
     </ClCompile>
     <ClCompile Include="src\Vec3.cpp">
       <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Modules\Tilemap\tile.cpp">
+      <Filter>src\Modules\Tilemap</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Modules\Tilemap\tilemap.cpp">
+      <Filter>src\Modules\Tilemap</Filter>
+    </ClCompile>
+    <ClCompile Include="include\Tinyxml2\tinyxml2.cpp">
+      <Filter>src\Tinyxml2</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -166,6 +181,15 @@
     </ClInclude>
     <ClInclude Include="src\Vec3.h">
       <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Modules\Tilemap\tile.h">
+      <Filter>src\Modules\Tilemap</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Modules\Tilemap\tilemap.h">
+      <Filter>src\Modules\Tilemap</Filter>
+    </ClInclude>
+    <ClInclude Include="include\Tinyxml2\tinyxml2.h">
+      <Filter>src\Tinyxml2</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

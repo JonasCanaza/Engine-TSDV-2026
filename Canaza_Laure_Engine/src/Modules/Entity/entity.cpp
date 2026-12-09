@@ -9,6 +9,11 @@
 
 namespace Entity
 {
+	Entity::Entity(glm::mat4 globalTRS)
+	{
+		this->globalTRS = globalTRS;
+	}
+
 	Entity::Entity(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, const std::vector<float>& vertices, const std::vector<unsigned int>& indexes)
 	{
 		this->globalTRS = globalTRS;
@@ -113,6 +118,12 @@ namespace Entity
 		}
 	}
 
+	void Entity::SetGlobalTRS(glm::mat4 newTrs)
+	{
+		this->globalTRS = newTrs;
+		CalculateAABB();
+	}
+
 	//Overrides every other axis rotation
 	void Entity::RotationZ(float angle)
 	{
@@ -136,9 +147,24 @@ namespace Entity
 		return AABBExtents;
 	}
 
+	glm::mat4 Entity::GetGlobalTRS()
+	{
+		return globalTRS;
+	}
+
 	Vec3::Vec3 Entity::GetPosition()
 	{
 		return Vec3::Vec3(translation.x, translation.y, translation.z);
+	}
+
+	Vec3::Vec3 Entity::GetScale()
+	{
+		return Vec3::Vec3(scale.x, scale.y, scale.z);
+	}
+
+	Vec3::Vec3 Entity::GetRotation()
+	{
+		return Vec3::Vec3(rotation.x, rotation.y, rotation.z);
 	}
 
 	void Entity::SetColliderScale(Vec3::Vec3 newScale)
@@ -157,6 +183,11 @@ namespace Entity
 
 		globalTRS = identity;
 
+		CalculateAABB();
+	}
+
+	void Entity::CalculateAABB()
+	{
 		float minX = std::numeric_limits<float>().max();
 		float minY = std::numeric_limits<float>().max();
 		float minZ = std::numeric_limits<float>().max();

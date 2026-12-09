@@ -249,7 +249,7 @@ namespace Renderer
 		return texture;
 	}
 
-	void Renderer::UpdateVBO(unsigned int VBO, std::vector<float>& vertices)
+	void Renderer::UpdateVBO(unsigned int VBO, const std::vector<float>& vertices)
 	{
 		glBindBuffer(GL_ARRAY_BUFFER, VBO);
 

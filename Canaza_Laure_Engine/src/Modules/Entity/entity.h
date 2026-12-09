@@ -16,6 +16,7 @@ namespace Entity
 	private:
 
 		void UpdateTRS();
+		void CalculateAABB();
 
 	protected:
 		Renderer::Renderer* renderer = nullptr;
@@ -43,6 +44,7 @@ namespace Entity
 #pragma warning(pop)
 
 	public:
+		Entity(glm::mat4 globalTRS);
 		Entity(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, const std::vector<float>& vertices, const std::vector<unsigned int>& indexes);
 
 		void Color(float newR, float newG, float newB, float newA);
@@ -59,12 +61,17 @@ namespace Entity
 		void Translation(float x, float y, float z);
 		void RotationZ(float rotation);
 		void Rotation(float x, float y, float z, float w);
+		void SetGlobalTRS(glm::mat4 newTrs);
 		void Scale(float x, float y, float z);
 
 		Vec3::Vec3 GetAABBPos();
 		Vec3::Vec3 GetAABBSize();
 
+		glm::mat4 GetGlobalTRS();
+
 		Vec3::Vec3 GetPosition();
+		Vec3::Vec3 GetScale();
+		Vec3::Vec3 GetRotation();
 
 		void SetColliderScale(Vec3::Vec3 scale);
 

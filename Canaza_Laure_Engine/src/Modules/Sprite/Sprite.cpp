@@ -43,11 +43,49 @@ namespace Sprite
 2,3,0
 	};
 
-	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation) : Entity2D(globalTRS, color, renderer, rectangleVerticesObj, rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation, float uvs[]) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs), rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
 	{
 		texture = textImporter->ImportTexture(path, width, height, format);
-
 		this->animation = animation;
+	}
+
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Material::Material* material, Animation::Animation* animation, float uvs[]) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs), rectangleIndexesObj, material)
+	{
+		texture = textImporter->ImportTexture(path, width, height, format);
+		this->animation = animation;
+	}
+
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Animation::Animation* animation) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs), rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
+	{
+		this->texture = texture;
+		this->animation = animation;
+	}
+
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Material::Material* material, Animation::Animation* animation) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs), rectangleIndexesObj, material)
+	{
+		this->texture = texture;
+		this->animation = animation;
+	}
+
+	void Sprite::SetUVs(float uvs[])
+	{
+		renderer->UpdateVBO(model.VBO, GetUVUpdatedVBO(uvs));
+	}
+
+	const std::vector<float> Sprite::GetUVUpdatedVBO(float uvs[])
+	{
+		std::vector<float> auxVec = std::vector<float>(rectangleVerticesObj);
+
+		if (uvs != nullptr)
+		{
+			for (int i = 0; i < 4; i++)
+			{
+				auxVec[7 + i * 9] = uvs[i * 2];
+				auxVec[8 + i * 9] = uvs[i * 2 + 1];
+			}
+		}
+
+		return auxVec;
 	}
 
 	void Sprite::AddFrame(float framePosX, float framePosY, float frameWidth, float frameHeight, float textWidth, float textHeight, float durationInSeconds, bool loops)
