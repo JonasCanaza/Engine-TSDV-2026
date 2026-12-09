@@ -70,6 +70,8 @@ namespace Entity
 		glm::mat4 GetGlobalTRS();
 
 		Vec3::Vec3 GetPosition();
+		Vec3::Vec3 GetScale();
+		Vec3::Vec3 GetRotation();
 
 		void SetColliderScale(Vec3::Vec3 scale);
 

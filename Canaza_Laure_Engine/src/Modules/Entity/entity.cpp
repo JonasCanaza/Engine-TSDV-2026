@@ -157,6 +157,16 @@ namespace Entity
 		return Vec3::Vec3(translation.x, translation.y, translation.z);
 	}
 
+	Vec3::Vec3 Entity::GetScale()
+	{
+		return Vec3::Vec3(scale.x, scale.y, scale.z);
+	}
+
+	Vec3::Vec3 Entity::GetRotation()
+	{
+		return Vec3::Vec3(rotation.x, rotation.y, rotation.z);
+	}
+
 	void Entity::SetColliderScale(Vec3::Vec3 newScale)
 	{
 		colliderScale = glm::vec3(newScale.x, newScale.y, newScale.z);

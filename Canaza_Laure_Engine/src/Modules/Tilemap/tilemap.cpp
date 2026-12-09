@@ -244,10 +244,15 @@ namespace Tilemap
 
 		entityAABBPosition = entityAABBPosition - tilemapPosition;
 
-		int leftTile = static_cast<int>((entityAABBPosition.x - entityAABBExtents.x) / tileWidth);
-		int rightTile = static_cast<int>((entityAABBPosition.x + entityAABBExtents.x) / tileWidth);
-		int topTile = static_cast<int>((entityAABBPosition.y - entityAABBExtents.y) / tileHeight);
-		int bottomTile = static_cast<int>((entityAABBPosition.y + entityAABBExtents.y) / tileHeight);
+		Vec3::Vec3 tilemapScale = GetScale();
+
+		float scaledTileWidth = tileWidth * tilemapScale.x;
+		float scaledTileHeight = tileHeight * tilemapScale.y;
+
+		int leftTile = static_cast<int>((entityAABBPosition.x - entityAABBExtents.x) / scaledTileWidth);
+		int rightTile = static_cast<int>((entityAABBPosition.x + entityAABBExtents.x) / scaledTileWidth);
+		int topTile = static_cast<int>((entityAABBPosition.y - entityAABBExtents.y) / scaledTileHeight);
+		int bottomTile = static_cast<int>((entityAABBPosition.y + entityAABBExtents.y) / scaledTileHeight);
 
 		if (leftTile < 0)
 		{

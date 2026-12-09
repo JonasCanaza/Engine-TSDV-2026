@@ -57,6 +57,7 @@ namespace Game
 
 		Tilemap::Tilemap* tilemap = new Tilemap::Tilemap(glm::mat4(1.0f), renderer);
 		tilemap->Translate(100.f, 100.f, 0.f);
+		tilemap->Scale(5.f,5.f,1.f);
 		tilemap->ImportTilemap("res/tilemap.tmx", "res/tilemap_packed.png", textImporter);
 
 		this->tilemap = tilemap;
