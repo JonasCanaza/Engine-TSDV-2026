@@ -27,6 +27,7 @@ namespace Material
 		std::string GetShaderSourceFromFile(std::string filePath);
 
 		void LoadShader(const char* vertexShaderSource, const char* fragmentShaderSource);
+		void LoadShader(std::string vertexShaderSourcePath, std::string fragmentShaderSourcePath);
 
 		ShaderProgram::ShaderProgram* GetShader();
 		unsigned int GetModelLocation();

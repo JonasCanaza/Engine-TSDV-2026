@@ -9,9 +9,10 @@
 
 namespace Entity
 {
-	Entity::Entity(glm::mat4 globalTRS)
+	Entity::Entity(glm::mat4 globalTRS, Renderer::Renderer* renderer)
 	{
 		this->globalTRS = globalTRS;
+		this->renderer = renderer;
 	}
 
 	Entity::Entity(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, const std::vector<float>& vertices, const std::vector<unsigned int>& indexes)

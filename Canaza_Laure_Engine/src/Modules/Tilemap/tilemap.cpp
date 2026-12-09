@@ -9,7 +9,7 @@
 
 namespace Tilemap
 {
-	Tilemap::Tilemap(glm::mat4 globalTRS, Renderer::Renderer* renderer) : Entity2D::Entity2D(globalTRS)
+	Tilemap::Tilemap(glm::mat4 globalTRS, Renderer::Renderer* renderer) : Entity2D::Entity2D(globalTRS, renderer)
 	{
 		this->renderer = renderer;
 	}

@@ -13,4 +13,5 @@
 		    gl_Position = projection * view * model * vec4(aPos, 1.0);
 		    myColor = aColor;
 		    texCoord = aTexCoord;
+                    myColor = vec4(0.0,1,1,1.0);
 		}

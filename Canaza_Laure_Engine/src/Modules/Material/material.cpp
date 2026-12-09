@@ -94,6 +94,20 @@ namespace Material
 		projectionLocation = renderer->CreateUniformLocation(shader->GetId(), "projection");
 	}
 
+	void Material::LoadShader(std::string vertexShaderSourcePath, std::string fragmentShaderSourcePath)
+	{
+		if (shader != nullptr)
+		{
+			delete shader;
+		}
+
+		shader = new ShaderProgram::ShaderProgram(renderer, GetShaderSourceFromFile(vertexShaderSourcePath).c_str(), GetShaderSourceFromFile(fragmentShaderSourcePath).c_str());
+
+		modelLocation = renderer->CreateUniformLocation(shader->GetId(), "model");
+		viewLocation = renderer->CreateUniformLocation(shader->GetId(), "view");
+		projectionLocation = renderer->CreateUniformLocation(shader->GetId(), "projection");
+	}
+
 	ShaderProgram::ShaderProgram* Material::GetShader()
 	{
 		return shader;

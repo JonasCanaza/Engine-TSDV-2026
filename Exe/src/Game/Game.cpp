@@ -18,13 +18,15 @@ namespace Game
 
 		textureInversorMaterial = new Material::Material(renderer, "res/raw/invertedSpriteVertexShader.txt"s, "res/raw/invertedSpriteFragmentShader.txt"s);
 
+		
+
 		triangle->Scale(100.f, 100.f, 1.f);
 		triangle->Translation(900.f, 300.f, 0.f);
 
 		idleAnimation = new Animation::Animation();
 		idleAnimation->AddFrame(0.f, 0.f, 35.f, 41.f, 646, 473, 10.75f, true);
 
-		Sprite::Sprite* playerSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/Spritesheets/Knuckles_Sprite_Sheet.png", 646, 473, ColorFormat::ColorFormat::RGBA, textureInversorMaterial,idleAnimation);
+		Sprite::Sprite* playerSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/Spritesheets/Knuckles_Sprite_Sheet.png", 646, 473, ColorFormat::ColorFormat::RGBA, textureInversorMaterial, idleAnimation);
 		playerSprite->Scale(100.0f, 100.0f, 1.0f);
 		playerSprite->Translation(900.0f, 300.0f, 0.0f);
 
@@ -32,7 +34,7 @@ namespace Game
 		rockIdleAnimation->AddFrame(75.f, 15.f, 84.f, 65.f, 244, 207, 10.75f, true);
 		rockIdleAnimation->RunAnimation();
 
-		Sprite::Sprite* rockSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/Spritesheets/Rock.png", 244, 207, ColorFormat::ColorFormat::RGB, rockIdleAnimation);
+		Sprite::Sprite* rockSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/Spritesheets/Rock.png", 244, 207, ColorFormat::ColorFormat::RGB, textureInversorMaterial, rockIdleAnimation);
 		rockSprite->Translation(1200.0f, 300.0f, 0.0f);
 
 		rockSprite->Scale(100.0f, 100.0f, 1.0f);
@@ -78,6 +80,16 @@ namespace Game
 
 	void Game::OnUpdate(float deltaTime)
 	{
+		if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_J))
+		{
+			textureInversorMaterial->LoadShader("res/raw/invertedSpriteVertexShader2.txt"s, "res/raw/invertedSpriteFragmentShader2.txt"s);
+		}
+
+		if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_L))
+		{
+			textureInversorMaterial->LoadShader("res/raw/regularSpriteVertexShader.txt"s, "res/raw/regularSpriteFragmentShader.txt"s);
+		}
+		
 		if (isPlayerCollidingRock)
 		{
 			if (!isPlayerPushing)
@@ -128,7 +140,8 @@ namespace Game
 		delete dashAnimation;
 		delete rockCollideAnimation;
 		delete rockIdleAnimation;
-		delete rockCollideAnimation;
+		delete triangleInversorMaterial;
+		delete textureInversorMaterial;
 	}
 
 	void Game::PushRock(float deltaTime)

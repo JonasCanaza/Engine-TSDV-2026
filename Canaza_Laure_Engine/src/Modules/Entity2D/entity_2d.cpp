@@ -2,7 +2,7 @@
 
 namespace Entity2D
 {
-	Entity2D::Entity2D(glm::mat4 globalTRS) : Entity(globalTRS)
+	Entity2D::Entity2D(glm::mat4 globalTRS, Renderer::Renderer* renderer) : Entity(globalTRS, renderer)
 	{
 
 	}
@@ -17,21 +17,44 @@ namespace Entity2D
 		{
 			this->material = new Material::Material(renderer);
 		}
+		ownsMaterial = true;
 	}
 
 	Entity2D::Entity2D(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, const std::vector<float>& vertices, const std::vector<unsigned int>& indexes, std::string vertexShaderSourcePath, std::string fragmentShaderSourcePath) : Entity(globalTRS, color, renderer, vertices, indexes)
 	{
 		this->material = new Material::Material(renderer, vertexShaderSourcePath, fragmentShaderSourcePath);
+		ownsMaterial = true;
 	}
 
 	Entity2D::Entity2D(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, const std::vector<float>& vertices, const std::vector<unsigned int>& indexes, Material::Material* material) : Entity(globalTRS, color, renderer, vertices, indexes)
 	{
 		this->material = material;
+		ownsMaterial = false;
+	}
+
+	Material::Material* Entity2D::GetMaterial()
+	{
+		return material;
+	}
+
+	void Entity2D::SetMaterial(Material::Material* newMaterial)
+	{
+		if (ownsMaterial)
+		{
+			delete material;
+		}
+
+		this->material = newMaterial;
+		ownsMaterial = false;
 	}
 
 	Entity2D::~Entity2D()
 	{
-		delete this->material;
+		if (ownsMaterial)
+		{
+			delete this->material;
+		}
+
 		renderer->DestroyModel(model);
 	}
 }
