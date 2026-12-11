@@ -45,10 +45,10 @@ namespace Game
 		moveAnimation->AddFrame(454.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
 
 		dashAnimation = new Animation::Animation();
-		dashAnimation->AddFrame(227.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, false);
-		dashAnimation->AddFrame(262.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, false);
-		dashAnimation->AddFrame(295.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, false);
-		dashAnimation->AddFrame(328.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, false);
+		dashAnimation->AddFrame(227.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
+		dashAnimation->AddFrame(262.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
+		dashAnimation->AddFrame(295.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
+		dashAnimation->AddFrame(328.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
 
 		rockCollideAnimation = new Animation::Animation();
 		rockCollideAnimation->AddFrame(426.f, 96.f, 32.f, 35.f, 646, 473, 1.25f, true);

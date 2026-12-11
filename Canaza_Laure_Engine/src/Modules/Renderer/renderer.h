@@ -33,6 +33,8 @@ namespace Renderer
 		glm::mat4 view;
 		glm::mat4 projection;
 
+		const int stride = 9;
+
 	public:
 		Renderer(Window::Window* window);
 
@@ -49,6 +51,8 @@ namespace Renderer
 		void UpdateVBO(unsigned int VBO, const std::vector<float>& vertices);
 		void DestroyShader(unsigned int shaderProgram);
 		void DestroyModel(Model& model);
+
+		int GetStride();
 
 		~Renderer();
 	};

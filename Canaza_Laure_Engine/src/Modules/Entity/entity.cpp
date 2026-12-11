@@ -27,12 +27,14 @@ namespace Entity
 		b = color.z;
 		a = color.w;
 
-		for (int i = 0; i < vertices.size() / 9; i++)
+		int stride = renderer->GetStride();
+
+		for (int i = 0; i < vertices.size() / stride; i++)
 		{
-			this->vertices[9 * i + 3] = color.r;
-			this->vertices[9 * i + 4] = color.g;
-			this->vertices[9 * i + 5] = color.b;
-			this->vertices[9 * i + 6] = color.a;
+			this->vertices[stride * i + 3] = color.r;
+			this->vertices[stride * i + 4] = color.g;
+			this->vertices[stride * i + 5] = color.b;
+			this->vertices[stride * i + 6] = color.a;
 		}
 
 		model = renderer->CreateModel(this->vertices, indexes);
@@ -67,12 +69,14 @@ namespace Entity
 		this->b = newB;
 		this->a = newA;
 
-		for (int i = 0; i < vertices.size() / 9; i++)
+		int stride = renderer->GetStride();
+
+		for (int i = 0; i < vertices.size() / stride; i++)
 		{
-			this->vertices[9 * i + 3] = r;
-			this->vertices[9 * i + 4] = g;
-			this->vertices[9 * i + 5] = b;
-			this->vertices[9 * i + 6] = a;
+			this->vertices[stride * i + 3] = r;
+			this->vertices[stride * i + 4] = g;
+			this->vertices[stride * i + 5] = b;
+			this->vertices[stride * i + 6] = a;
 		}
 
 		renderer->UpdateVBO(model.VBO, vertices);
@@ -197,9 +201,11 @@ namespace Entity
 		float maxY = std::numeric_limits<float>().lowest();
 		float maxZ = std::numeric_limits<float>().lowest();
 
-		for (int i = 0; i < vertices.size() / 9; i++)
+		int stride = renderer->GetStride();
+
+		for (int i = 0; i < vertices.size() / stride; i++)
 		{
-			glm::vec3 currentVertex = glm::vec3(vertices[9 * i], vertices[9 * i + 1], vertices[9 * i + 2]);
+			glm::vec3 currentVertex = glm::vec3(vertices[stride * i], vertices[stride * i + 1], vertices[stride * i + 2]);
 
 			currentVertex *= colliderScale;
 

@@ -22,7 +22,7 @@ namespace Sprite
 		Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, UVFrame::UVFrame uvs, Material::Material* material, Animation::Animation* animation = nullptr);
 
 		void SetUVs(UVFrame::UVFrame uvs);
-		const std::vector<float> GetUVUpdatedVBO(UVFrame::UVFrame uvs);
+		const std::vector<float> GetUVUpdatedVBO(UVFrame::UVFrame uvs, Renderer::Renderer* rendererReference);
 		void AddFrame(float framePosX, float framePosY, float frameWidth, float frameHeight, float textWidth, float textHeight, float durationInSeconds, bool loops);
 		void ChangeSprite(UVFrame::UVFrame* animationFrame);
 		void ChangeAnimation(Animation::Animation* newAnimation);
