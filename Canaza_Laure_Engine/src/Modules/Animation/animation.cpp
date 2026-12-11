@@ -42,27 +42,28 @@ namespace Animation
 		{
 			timer += deltaTime;
 
-			while (timer > length)
+			if (timer >= length && !loops)
 			{
-				timer -= length;
+				isRunning = false;
+				currentFrameIndex = static_cast<int>(animationFrames.size()) - 1;
+			}
+			else
+			{
+				while (timer >= length)
+				{
+					timer -= length;
+				}
+
+				float frameLength = length / animationFrames.size();
+				currentFrameIndex = static_cast<int>(timer / frameLength);
+
 			}
 
-			float frameLength = length / animationFrames.size();
-			currentFrameIndex = static_cast<int>(timer / frameLength);
-
-			if (currentFrameIndex >= animationFrames.size() && loops)
+			if (lastFrameIndex != currentFrameIndex)
 			{
-				if (loops)
-				{
-					Restart();
-				}
-				else
-				{
-					isRunning = false;
-				}
+				currentFrame = &animationFrames[currentFrameIndex];
+				lastFrameIndex = currentFrameIndex;
 			}
-
-			currentFrame = &animationFrames[currentFrameIndex];
 		}
 	}
 

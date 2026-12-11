@@ -111,6 +111,11 @@ namespace Sprite
 
 	void Sprite::ChangeAnimation(Animation::Animation* newAnimation)
 	{
+		if (animation == newAnimation)
+		{
+			return;
+		}
+
 		if (animation != newAnimation)
 		{
 			if (animation != nullptr)
