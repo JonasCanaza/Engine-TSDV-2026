@@ -51,8 +51,8 @@ namespace Game
 
 		this->tilemap = tilemap;
 
-		entities.push_back(tilemap);
 		entities.push_back(playerSprite);
+		entities.push_back(tilemap);
 	}
 
 	void Game::OnUpdate(float deltaTime)
@@ -135,12 +135,10 @@ namespace Game
 
 	void Game::MoveBullets(float deltaTime)
 	{
+		std::vector<Bullet*> destroyBullets;
 		for (int i = 0; i < bullets.size(); i++)
 		{
-			bullets[i]->Update(deltaTime);
-			Vec3::Vec3 direction = bullets[i]->direction;
-			Vec3::Vec3 move = direction * bulletSpeed * deltaTime;
-			bullets[i]->Translate(move.x, move.y, move.z);
+			bullets[i]->OnUpdate(deltaTime);
 		}
 	}
 
@@ -307,25 +305,25 @@ namespace Game
 		}
 		else if (lastDirection.x < -0.5f)
 		{
-			newIdleAnimation->AddFrame(322.f, 107.f, 10.f, 5.f, textWidth, textHeight, 10.75f, false);
+			newIdleAnimation->AddFrame(329.f, 101.f, 5.f, 5.f, textWidth, textHeight, 10.75f, false);
 		}
 		else if (lastDirection.y > 0.5f)
 		{
-			newIdleAnimation->AddFrame(322.f, 107.f, 10.f, 5.f, textWidth, textHeight, 10.75f, false);
+			newIdleAnimation->AddFrame(337.f, 101.f, 5.f, 5.f, textWidth, textHeight, 10.75f, false);
 		}
 		else if (lastDirection.y < -0.5f)
 		{
-			newIdleAnimation->AddFrame(322.f, 107.f, 10.f, 5.f, textWidth, textHeight, 10.75f, false);
+			newIdleAnimation->AddFrame(322.f, 101.f, 5.f, 5.f, textWidth, textHeight, 10.75f, false);
 		}
 		else
 		{
-			newIdleAnimation->AddFrame(322.f, 107.f, 10.f, 5.f, textWidth, textHeight, 10.75f, false);
+			newIdleAnimation->AddFrame(322.f, 101.f, 5.f, 5.f, textWidth, textHeight, 10.75f, false);
 		}
 
 		Vec3::Vec3 playerPos = player->GetPosition();
 		playerPos = playerPos + lastDirection * bulletSpawnDistance;
 
-		Bullet* bullet = new Bullet(lastDirection.GetNormalized(lastDirection), glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/NES - Battle City JPN - General Sprites.png", textWidth, textHeight, ColorFormat::ColorFormat::RGBA, newIdleAnimation);
+		Bullet* bullet = new Bullet(tilemap, lastDirection.GetNormalized(lastDirection), glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/NES - Battle City JPN - General Sprites.png", textWidth, textHeight, ColorFormat::ColorFormat::RGBA, newIdleAnimation);
 		bullet->Translation(playerPos.x, playerPos.y, playerPos.z);
 		bullet->Scale(15, 15, 1.f);
 

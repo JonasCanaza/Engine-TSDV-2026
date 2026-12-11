@@ -31,7 +31,6 @@ namespace Game
 		const float playerSpeed = 300;
 
 		float bulletSpawnDistance = 50;
-		float bulletSpeed = 800;
 
 		Sprite::Sprite* player;
 		Sprite::Sprite* rock;
