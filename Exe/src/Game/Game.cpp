@@ -13,53 +13,33 @@ namespace Game
 
 	void Game::OnInit()
 	{
-		triangleInversorMaterial = new Material::Material(renderer, "res/raw/invertedShapeVertexShader.txt"s, "res/raw/invertedShapeFragmentShader.txt"s);
-		Shapes::Figure* triangle = new Shapes::Figure(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), Shapes::FigureType::Square, renderer, triangleInversorMaterial);
-
-		textureInversorMaterial = new Material::Material(renderer, "res/raw/invertedSpriteVertexShader.txt"s, "res/raw/invertedSpriteFragmentShader.txt"s);
-
-		triangle->Scale(100.f, 100.f, 1.f);
-		triangle->Translation(900.f, 300.f, 0.f);
+		float textWidth = 400;
+		float textHeight = 256;
 
 		idleAnimation = new Animation::Animation();
-		idleAnimation->AddFrame(0.f, 0.f, 35.f, 41.f, 646, 473, 10.75f, true);
+		idleAnimation->AddFrame(0.f, 0.f, 15.f, 15.f, textWidth, textHeight, 10.75f, true);
 
-		Sprite::Sprite* playerSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/Spritesheets/Knuckles_Sprite_Sheet.png", 646, 473, ColorFormat::ColorFormat::RGBA, textureInversorMaterial, idleAnimation);
+		Sprite::Sprite* playerSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/NES - Battle City JPN - General Sprites.png", textWidth, textHeight, ColorFormat::ColorFormat::RGBA, idleAnimation);
 		playerSprite->Scale(100.0f, 100.0f, 1.0f);
 		playerSprite->Translation(900.0f, 300.0f, 0.0f);
 
-		rockIdleAnimation = new Animation::Animation();
-		rockIdleAnimation->AddFrame(75.f, 15.f, 84.f, 65.f, 244, 207, 10.75f, true);
-		rockIdleAnimation->RunAnimation();
+		moveUpAnimation = new Animation::Animation();
+		moveUpAnimation->AddFrame(0.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
+		moveUpAnimation->AddFrame(16.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
 
-		Sprite::Sprite* rockSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/Spritesheets/Rock.png", 244, 207, ColorFormat::ColorFormat::RGB, textureInversorMaterial, rockIdleAnimation);
-		rockSprite->Translation(1200.0f, 300.0f, 0.0f);
+		moveLeftAnimation = new Animation::Animation();
+		moveLeftAnimation->AddFrame(335.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
+		moveLeftAnimation->AddFrame(376.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
 
-		rockSprite->Scale(100.0f, 100.0f, 1.0f);
-		rockSprite->Translation(1200.0f, 300.0f, 0.0f);
+		moveRightAnimation = new Animation::Animation();
+		moveRightAnimation->AddFrame(335.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
+		moveRightAnimation->AddFrame(376.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
 
-		moveAnimation = new Animation::Animation();
-		moveAnimation->AddFrame(335.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
-		moveAnimation->AddFrame(376.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
-		moveAnimation->AddFrame(416.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
-		moveAnimation->AddFrame(454.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
-
-		dashAnimation = new Animation::Animation();
-		dashAnimation->AddFrame(227.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
-		dashAnimation->AddFrame(262.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
-		dashAnimation->AddFrame(295.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
-		dashAnimation->AddFrame(328.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
-
-		rockCollideAnimation = new Animation::Animation();
-		rockCollideAnimation->AddFrame(426.f, 96.f, 32.f, 35.f, 646, 473, 1.25f, true);
-		rockCollideAnimation->AddFrame(461.f, 96.f, 32.f, 35.f, 646, 473, 1.25f, true);
-		rockCollideAnimation->AddFrame(499.f, 96.f, 32.f, 35.f, 646, 473, 1.25f, true);
-		rockCollideAnimation->AddFrame(531.f, 96.f, 32.f, 35.f, 646, 473, 1.25f, true);
+		moveDownAnimation = new Animation::Animation();
+		moveDownAnimation->AddFrame(64.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
+		moveDownAnimation->AddFrame(80.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
 
 		player = playerSprite;
-		rock = rockSprite;
-
-		rockSprite->SetColliderScale(Vec3::Vec3(1, 1, 1.0f));
 
 		idleAnimation->RunAnimation();
 
@@ -71,52 +51,35 @@ namespace Game
 		this->tilemap = tilemap;
 
 		entities.push_back(tilemap);
-		entities.push_back(triangle);
 		entities.push_back(playerSprite);
-		entities.push_back(rockSprite);
 	}
 
 	void Game::OnUpdate(float deltaTime)
 	{
-		if (input->GetIsKeyPressed(EngineInputs::EngineInput::ENGINE_KEY_J))
+		if (direction.x > 0.5f)
 		{
-			textureInversorMaterial->LoadShader("res/raw/invertedSpriteVertexShader2.txt"s, "res/raw/invertedSpriteFragmentShader2.txt"s);
+			player->ChangeAnimation(moveRightAnimation);
+			moveRightAnimation->RunAnimation();
 		}
-
-		if (input->GetIsKeyPressed(EngineInputs::EngineInput::ENGINE_KEY_L))
+		else if (direction.x < -0.5f)
 		{
-			textureInversorMaterial->LoadShader("res/raw/regularSpriteVertexShader.txt"s, "res/raw/regularSpriteFragmentShader.txt"s);
+			player->ChangeAnimation(moveLeftAnimation);
+			moveLeftAnimation->RunAnimation();
 		}
-
-		if (isPlayerCollidingRock && !isDashing)
+		else if (direction.y > 0.5f)
 		{
-			if (!isPlayerPushing)
-			{
-				if (player->GetPosition().x > rock->GetPosition().x)
-				{
-					player->Rotation(0.f, 180.f, 0.f, 1.f);
-				}
-				else
-				{
-					player->Rotation(0.f, 0.f, 0.f, 1.f);
-				}
-
-				player->ChangeAnimation(rockCollideAnimation);
-				rockCollideAnimation->RunAnimation();
-				isPlayerPushing = true;
-			}
+			player->ChangeAnimation(moveDownAnimation);
+			moveDownAnimation->RunAnimation();
+		}
+		else if (direction.y < -0.5f)
+		{
+			player->ChangeAnimation(moveUpAnimation);
+			moveUpAnimation->RunAnimation();
 		}
 		else
 		{
-			if (isPlayerPushing)
-			{
-				isPlayerPushing = false;
-			}
-		}
-
-		if (isPlayerMoving && !isDashing)
-		{
-			PushRock(deltaTime);
+			player->ChangeAnimation(idleAnimation);
+			idleAnimation->RunAnimation();
 		}
 
 		PlayerInput(deltaTime);
@@ -328,47 +291,13 @@ namespace Game
 			isPlayerMoving = true;
 		}
 
-		if (!isPlayerPushing)
-		{
-			if (input->GetIsKeyPressed(EngineInputs::EngineInput::ENGINE_KEY_SPACE))
-			{
-				if (!isDashing)
-				{
-					player->ChangeAnimation(dashAnimation);
-					dashAnimation->RunAnimation();
-					isDashing = true;
-				}
-				else
-				{
-					isDashing = false;
-				}
-			}
-
-			if (!isDashing)
-			{
-				if (direction.x > 0.5f)
-				{
-					player->Rotation(0.f, 0.f, 0.f, 1.f);
-					player->ChangeAnimation(moveAnimation);
-					moveAnimation->RunAnimation();
-				}
-				else if (direction.x < -0.5f)
-				{
-					player->Rotation(0.f, 180.f, 0.f, 1.f);
-					player->ChangeAnimation(moveAnimation);
-					moveAnimation->RunAnimation();
-				}
-				else
-				{
-					player->ChangeAnimation(idleAnimation);
-					moveAnimation->RunAnimation();
-				}
-			}
-		}
-
-
 		Vec3::Vec3 movingDir = Vec3::Vec3::GetNormalized(direction) * (playerSpeed * deltaTime);
 		MoveEntity(player, movingDir);
+
+		if (true)
+		{
+
+		}
 	}
 
 	void Game::OnDeinit()
@@ -379,12 +308,11 @@ namespace Game
 		}
 
 		delete idleAnimation;
-		delete moveAnimation;
-		delete dashAnimation;
-		delete rockCollideAnimation;
+		delete moveUpAnimation;
+		delete moveDownAnimation;
+		delete moveLeftAnimation;
+		delete moveRightAnimation;
 		delete rockIdleAnimation;
-		delete triangleInversorMaterial;
-		delete textureInversorMaterial;
 	}
 
 	Game::~Game()

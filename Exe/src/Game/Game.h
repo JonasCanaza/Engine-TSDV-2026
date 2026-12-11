@@ -22,14 +22,9 @@ namespace Game
 	{
 	private:
 		std::vector<Entity::Entity*> entities;
-		Star* star = nullptr;
-		Flipper* flipper = nullptr;
 		Tilemap::Tilemap* tilemap = nullptr;
 
 		const float playerSpeed = 300;
-
-		Material::Material* triangleInversorMaterial;
-		Material::Material* textureInversorMaterial;
 
 		Sprite::Sprite* player;
 		Sprite::Sprite* rock;
@@ -42,9 +37,10 @@ namespace Game
 		bool isPlayerCollidingRock = false;
 		CollisionManager::CollisionSide collisionSide = CollisionManager::CollisionSide::None;
 		Animation::Animation* idleAnimation = nullptr;
-		Animation::Animation* moveAnimation = nullptr;
-		Animation::Animation* dashAnimation = nullptr;
-		Animation::Animation* rockCollideAnimation = nullptr;
+		Animation::Animation* moveUpAnimation = nullptr;
+		Animation::Animation* moveLeftAnimation = nullptr;
+		Animation::Animation* moveRightAnimation = nullptr;
+		Animation::Animation* moveDownAnimation = nullptr;
 
 		Animation::Animation* rockIdleAnimation = nullptr;
 
