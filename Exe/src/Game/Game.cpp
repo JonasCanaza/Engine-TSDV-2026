@@ -28,12 +28,12 @@ namespace Game
 		moveUpAnimation->AddFrame(16.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
 
 		moveLeftAnimation = new Animation::Animation();
-		moveLeftAnimation->AddFrame(335.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
-		moveLeftAnimation->AddFrame(376.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
+		moveLeftAnimation->AddFrame(33.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
+		moveLeftAnimation->AddFrame(49.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
 
 		moveRightAnimation = new Animation::Animation();
-		moveRightAnimation->AddFrame(335.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
-		moveRightAnimation->AddFrame(376.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
+		moveRightAnimation->AddFrame(96.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
+		moveRightAnimation->AddFrame(112.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
 
 		moveDownAnimation = new Animation::Animation();
 		moveDownAnimation->AddFrame(64.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
