@@ -46,12 +46,14 @@ namespace Sprite
 	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation, UVFrame::UVFrame uvs) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs, renderer), rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
 	{
 		texture = textImporter->ImportTexture(path, width, height, format);
+		ownsTexture = true;
 		this->animation = animation;
 	}
 
 	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Material::Material* material, Animation::Animation* animation, UVFrame::UVFrame uvs) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs, renderer), rectangleIndexesObj, material)
 	{
 		texture = textImporter->ImportTexture(path, width, height, format);
+		ownsTexture = true;
 		this->animation = animation;
 	}
 
@@ -93,6 +95,7 @@ namespace Sprite
 		if (animation == nullptr)
 		{
 			animation = new Animation::Animation();
+			ownsAnimation = true;
 		}
 
 		animation->AddFrame(framePosX, framePosY, frameWidth, frameHeight, textWidth, textHeight, durationInSeconds, loops);
@@ -124,6 +127,14 @@ namespace Sprite
 			{
 				animation->Restart();
 			}
+
+			if (ownsAnimation)
+			{
+				delete animation;
+				ownsAnimation = false;
+			}
+
+			currentFrame = nullptr;
 			animation = newAnimation;
 		}
 	}
@@ -153,6 +164,14 @@ namespace Sprite
 
 	Sprite::~Sprite()
 	{
+		if (ownsAnimation)
+		{
+			delete animation;
+		}
 
+		if (ownsTexture)
+		{
+			renderer->DestroyTexture(texture);
+		}
 	}
 }

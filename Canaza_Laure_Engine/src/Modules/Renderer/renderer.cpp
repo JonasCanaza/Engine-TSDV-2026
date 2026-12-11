@@ -269,6 +269,11 @@ namespace Renderer
 		glDeleteBuffers(1, &model.EBO);
 	}
 
+	void Renderer::DestroyTexture(unsigned int id)
+	{
+		glDeleteTextures(1, &id);
+	}
+
 	int Renderer::GetStride()
 	{
 		return stride;

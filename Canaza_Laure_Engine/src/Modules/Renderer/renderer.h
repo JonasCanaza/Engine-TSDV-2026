@@ -51,6 +51,7 @@ namespace Renderer
 		void UpdateVBO(unsigned int VBO, const std::vector<float>& vertices);
 		void DestroyShader(unsigned int shaderProgram);
 		void DestroyModel(Model& model);
+		void DestroyTexture(unsigned int id);
 
 		int GetStride();
 

@@ -34,8 +34,6 @@ namespace BaseGame
 
 			window->Update();
 		}
-
-		glfwTerminate();
 	}
 
 	void BaseGame::Init(int windowWidth, int windowHeight, const char* title)
@@ -74,6 +72,7 @@ namespace BaseGame
 		Init(windowWidth, windowHeight, windowTitle);
 		OnInit();
 		Loop();
+		OnDeinit();
 	}
 
 	void BaseGame::OnInit()
@@ -99,6 +98,6 @@ namespace BaseGame
 		delete input;
 		delete collisionManager;
 
-		OnDeinit();
+		glfwTerminate();
 	}
 }

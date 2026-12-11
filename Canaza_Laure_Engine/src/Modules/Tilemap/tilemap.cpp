@@ -174,11 +174,11 @@ namespace Tilemap
 					throw Exceptions::ImportTilemapFailed("Couldnt load data from layer: " + std::to_string(layerCount) + " in: " + tilemapXML);
 				}
 
-				Tile::Tile*** newTileGrid = new Tile::Tile **[gridHeight];
+				Tile::Tile*** newTileGrid = new Tile::Tile * *[gridHeight];
 
 				for (unsigned int i = 0; i < gridHeight; i++)
 				{
-					newTileGrid[i] = new Tile::Tile *[gridWidth]();
+					newTileGrid[i] = new Tile::Tile * [gridWidth]();
 				}
 
 				tileGrid.push_back(newTileGrid);
@@ -300,5 +300,7 @@ namespace Tilemap
 			delete tiles[i];
 		}
 		tiles.clear();
+
+		renderer->DestroyTexture(texture);
 	}
 }

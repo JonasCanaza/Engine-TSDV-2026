@@ -34,6 +34,11 @@ namespace Tile
 
 	void Tile::SetSprite(Sprite::Sprite* newSprite)
 	{
+		if (sprite != nullptr && sprite != newSprite)
+		{
+			delete sprite;
+		}
+
 		sprite = newSprite;
 	}
 

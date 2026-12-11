@@ -12,6 +12,8 @@ namespace Sprite
 	private:
 		int texture = 0;
 		Animation::Animation* animation = nullptr;
+		bool ownsAnimation = false;
+		bool ownsTexture = false;
 		UVFrame::UVFrame* currentFrame = nullptr;
 
 	public:

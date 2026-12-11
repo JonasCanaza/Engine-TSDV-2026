@@ -78,12 +78,12 @@ namespace Game
 
 	void Game::OnUpdate(float deltaTime)
 	{
-		if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_J))
+		if (input->GetIsKeyPressed(EngineInputs::EngineInput::ENGINE_KEY_J))
 		{
 			textureInversorMaterial->LoadShader("res/raw/invertedSpriteVertexShader2.txt"s, "res/raw/invertedSpriteFragmentShader2.txt"s);
 		}
 
-		if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_L))
+		if (input->GetIsKeyPressed(EngineInputs::EngineInput::ENGINE_KEY_L))
 		{
 			textureInversorMaterial->LoadShader("res/raw/regularSpriteVertexShader.txt"s, "res/raw/regularSpriteFragmentShader.txt"s);
 		}
