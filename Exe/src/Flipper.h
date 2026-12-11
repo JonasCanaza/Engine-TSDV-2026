@@ -2,7 +2,7 @@
 
 #include "Modules/Shape/shapes.h"
 
-class Flipper : public Shapes::Triangle
+class Flipper : public Shapes::Figure
 {
 private:
 	float isMovingUp = 1.0f;

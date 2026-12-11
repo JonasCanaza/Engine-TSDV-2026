@@ -14,7 +14,7 @@ namespace Game
 	void Game::OnInit()
 	{
 		triangleInversorMaterial = new Material::Material(renderer, "res/raw/invertedShapeVertexShader.txt"s, "res/raw/invertedShapeFragmentShader.txt"s);
-		Shapes::Triangle* triangle = new Shapes::Triangle(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, triangleInversorMaterial);
+		Shapes::Figure* triangle = new Shapes::Figure(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), Shapes::FigureType::Square,renderer, triangleInversorMaterial);
 
 		textureInversorMaterial = new Material::Material(renderer, "res/raw/invertedSpriteVertexShader.txt"s, "res/raw/invertedSpriteFragmentShader.txt"s);
 

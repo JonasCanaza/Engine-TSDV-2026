@@ -2,7 +2,7 @@
 
 glm::vec4 flipperColor = glm::vec4(1.0f, 0.68f, 0.0f, 1.0f);
 
-Flipper::Flipper(glm::mat4 globalTRS, glm::vec3 startPos, Renderer::Renderer* renderer) : Shapes::Triangle(globalTRS, flipperColor, renderer)
+Flipper::Flipper(glm::mat4 globalTRS, glm::vec3 startPos, Renderer::Renderer* renderer) : Shapes::Figure(globalTRS, flipperColor, Shapes::FigureType::Triangle, renderer)
 {
 	this->pos = startPos;
 }

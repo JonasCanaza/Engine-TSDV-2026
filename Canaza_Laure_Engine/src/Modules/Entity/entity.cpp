@@ -31,10 +31,10 @@ namespace Entity
 
 		for (int i = 0; i < vertices.size() / stride; i++)
 		{
-			this->vertices[stride * i + 3] = color.r;
-			this->vertices[stride * i + 4] = color.g;
-			this->vertices[stride * i + 5] = color.b;
-			this->vertices[stride * i + 6] = color.a;
+			this->vertices[stride * i + 3] *= color.r;
+			this->vertices[stride * i + 4] *= color.g;
+			this->vertices[stride * i + 5] *= color.b;
+			this->vertices[stride * i + 6] *= color.a;
 		}
 
 		model = renderer->CreateModel(this->vertices, indexes);

@@ -3,7 +3,7 @@
 #include <glm/glm.hpp>
 
 namespace Shapes {
-	class Triangle;
+	class Figure;
 }
 
 namespace Renderer {
@@ -13,8 +13,8 @@ namespace Renderer {
 class Star
 {
 private:
-	Shapes::Triangle* triangle1;
-	Shapes::Triangle* triangle2;
+	Shapes::Figure* triangle1;
+	Shapes::Figure* triangle2;
 
 	float speed = minSpeed;
 	float speedModifier = 0.05f;
