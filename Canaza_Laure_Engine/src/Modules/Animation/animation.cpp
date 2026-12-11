@@ -9,7 +9,7 @@ namespace Animation
 
 	void Animation::AddFrame(float framePosX, float framePosY, float frameWidth, float frameHeight, float textWidth, float textHeight, float durationInSeconds, bool shouldLoop)
 	{
-		UVFrame::UVFrame frame = UVFrame::UVFrame(framePosX,framePosY,frameWidth,frameHeight,textWidth,textHeight);
+		UVFrame::UVFrame frame = UVFrame::UVFrame(framePosX, framePosY, frameWidth, frameHeight, textWidth, textHeight);
 
 		length = durationInSeconds;
 
@@ -60,6 +60,11 @@ namespace Animation
 	void Animation::RunAnimation()
 	{
 		isRunning = true;
+	}
+
+	void Animation::SetFrameUV(int frameIndex, UVFrame::UVFrame newUV)
+	{
+		animationFrames[frameIndex] = newUV;
 	}
 
 	UVFrame::UVFrame* Animation::GetCurrentFrame()

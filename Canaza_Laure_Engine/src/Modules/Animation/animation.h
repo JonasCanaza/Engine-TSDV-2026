@@ -30,6 +30,7 @@ namespace Animation
 		void Update(float deltaTime);
 		void Restart();
 		void ENGINE_API RunAnimation();
+		void ENGINE_API SetFrameUV(int frameIndex, UVFrame::UVFrame newUV);
 
 		UVFrame::UVFrame* GetCurrentFrame();
 		int GetFramesCount();

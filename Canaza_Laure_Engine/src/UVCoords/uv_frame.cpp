@@ -5,16 +5,16 @@ namespace UVFrame
 	UVFrame::UVFrame()
 	{
 		uvCoords[0].u = 0.0f;
-		uvCoords[1].u = 0.0f;
+		uvCoords[0].v = 0.0f;
+
+		uvCoords[1].u = 1.0f;
+		uvCoords[1].v = 0.0f;
 
 		uvCoords[2].u = 1.0f;
+		uvCoords[2].v = 1.0f;
+
 		uvCoords[3].u = 0.0f;
-
-		uvCoords[4].u = 1.0f;
-		uvCoords[5].u = 1.0f;
-
-		uvCoords[6].u = 0.0f;
-		uvCoords[7].u = 1.0f;
+		uvCoords[3].v = 1.0f;
 	}
 
 	UVFrame::UVFrame(float framePosX, float framePosY, float frameWidth, float frameHeight, float textWidth, float textHeight)
