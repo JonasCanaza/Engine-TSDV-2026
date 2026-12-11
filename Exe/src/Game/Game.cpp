@@ -45,8 +45,8 @@ namespace Game
 
 		Tilemap::Tilemap* tilemap = new Tilemap::Tilemap(glm::mat4(1.0f), renderer);
 		tilemap->Translate(100.f, 100.f, 0.f);
-		tilemap->Scale(5.f, 5.f, 1.f);
-		tilemap->ImportTilemap("res/raw/tilemap.tmx", "res/assets/tilemap_packed.png", textImporter);
+		tilemap->Scale(1.f, 1.f, 1.f);
+		tilemap->ImportTilemap("res/raw/tilemap.tmx", "res/assets/NES - Battle City JPN - General Sprites.png", textImporter);
 
 		this->tilemap = tilemap;
 
