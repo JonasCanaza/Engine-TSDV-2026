@@ -37,6 +37,7 @@
     <ClCompile Include="src\Modules\Tilemap\tilemap.cpp" />
     <ClCompile Include="src\Modules\Window\window.cpp" />
     <ClCompile Include="src\ShaderProgram\shader_program.cpp" />
+    <ClCompile Include="src\UVCoords\uv_frame.cpp" />
     <ClCompile Include="src\Vec3.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -46,8 +47,6 @@
     <ClInclude Include="src\engine_input.h" />
     <ClInclude Include="src\Exceptions\exceptions.h" />
     <ClInclude Include="src\Modules\Animation\animation.h" />
-    <ClInclude Include="src\Modules\Animation\animation_frame.h" />
-    <ClInclude Include="src\Modules\Animation\uv_coords.h" />
     <ClInclude Include="src\Modules\BaseGame\base_game.h" />
     <ClInclude Include="src\Modules\CollisionManager\collision_manager.h" />
     <ClInclude Include="src\Modules\Entity2D\entity_2d.h" />
@@ -63,6 +62,8 @@
     <ClInclude Include="src\Modules\Tilemap\tilemap.h" />
     <ClInclude Include="src\Modules\Window\window.h" />
     <ClInclude Include="src\ShaderProgram\shader_program.h" />
+    <ClInclude Include="src\UVCoords\uv_coords.h" />
+    <ClInclude Include="src\UVCoords\uv_frame.h" />
     <ClInclude Include="src\Vec3.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

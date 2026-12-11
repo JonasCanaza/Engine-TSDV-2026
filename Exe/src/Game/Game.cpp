@@ -18,8 +18,6 @@ namespace Game
 
 		textureInversorMaterial = new Material::Material(renderer, "res/raw/invertedSpriteVertexShader.txt"s, "res/raw/invertedSpriteFragmentShader.txt"s);
 
-
-
 		triangle->Scale(100.f, 100.f, 1.f);
 		triangle->Translation(900.f, 300.f, 0.f);
 

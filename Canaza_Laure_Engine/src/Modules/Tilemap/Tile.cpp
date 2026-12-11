@@ -2,7 +2,7 @@
 
 namespace Tile
 {
-	Tile::Tile(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Animation::Animation* animation)
+	Tile::Tile(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, UVFrame::UVFrame uvs, Animation::Animation* animation)
 	{
 		sprite = new Sprite::Sprite(globalTRS, color, renderer, texture, uvs, animation);
 	}

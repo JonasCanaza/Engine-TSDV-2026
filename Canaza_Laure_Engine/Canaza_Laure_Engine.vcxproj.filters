@@ -58,6 +58,9 @@
     <Filter Include="src\Tinyxml2">
       <UniqueIdentifier>{5dd74a51-b396-44d0-bc0a-7f93b79598d6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\UVCoords">
+      <UniqueIdentifier>{7e4e93c4-b85f-4a1c-aa87-22ef23b9d7d1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Exceptions\exceptions.cpp">
@@ -117,6 +120,9 @@
     <ClCompile Include="include\Tinyxml2\tinyxml2.cpp">
       <Filter>src\Tinyxml2</Filter>
     </ClCompile>
+    <ClCompile Include="src\UVCoords\uv_frame.cpp">
+      <Filter>src\UVCoords</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Exceptions\exceptions.h">
@@ -164,12 +170,6 @@
     <ClInclude Include="src\Modules\Sprite\sprite.h">
       <Filter>src\Modules\Sprite</Filter>
     </ClInclude>
-    <ClInclude Include="src\Modules\Animation\animation_frame.h">
-      <Filter>src\Modules\Animation</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Modules\Animation\uv_coords.h">
-      <Filter>src\Modules\Animation</Filter>
-    </ClInclude>
     <ClInclude Include="src\Modules\Input\input.h">
       <Filter>src\Modules\Input</Filter>
     </ClInclude>
@@ -190,6 +190,12 @@
     </ClInclude>
     <ClInclude Include="include\Tinyxml2\tinyxml2.h">
       <Filter>src\Tinyxml2</Filter>
+    </ClInclude>
+    <ClInclude Include="src\UVCoords\uv_frame.h">
+      <Filter>src\UVCoords</Filter>
+    </ClInclude>
+    <ClInclude Include="src\UVCoords\uv_coords.h">
+      <Filter>src\UVCoords</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -2,7 +2,7 @@
 
 #include <vector>
 
-#include "Modules/Animation/animation_frame.h"
+#include "UVCoords/uv_frame.h"
 #include "Defines/dll_define.h"
 
 namespace Animation
@@ -13,9 +13,9 @@ namespace Animation
 		float length = 0.f;
 		float timer = 0.f;
 		int currentFrameIndex = 0;
-		std::vector<AnimationFrame::AnimationFrame> animationFrames;
+		std::vector<UVFrame::UVFrame> animationFrames;
 
-		AnimationFrame::AnimationFrame* currentFrame = nullptr;
+		UVFrame::UVFrame* currentFrame = nullptr;
 		int lastFrameIndex = -1;
 
 		int framesCount = 0;
@@ -31,7 +31,7 @@ namespace Animation
 		void Restart();
 		void ENGINE_API RunAnimation();
 
-		AnimationFrame::AnimationFrame* GetCurrentFrame();
+		UVFrame::UVFrame* GetCurrentFrame();
 		int GetFramesCount();
 		bool ENGINE_API GetIsRunning();
 

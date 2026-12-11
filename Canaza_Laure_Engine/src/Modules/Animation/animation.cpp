@@ -9,25 +9,9 @@ namespace Animation
 
 	void Animation::AddFrame(float framePosX, float framePosY, float frameWidth, float frameHeight, float textWidth, float textHeight, float durationInSeconds, bool shouldLoop)
 	{
-		AnimationFrame::AnimationFrame frame;
+		UVFrame::UVFrame frame = UVFrame::UVFrame(framePosX,framePosY,frameWidth,frameHeight,textWidth,textHeight);
 
 		length = durationInSeconds;
-
-		//Top left
-		frame.uvCoords[0].u = framePosX / textWidth;
-		frame.uvCoords[0].v = framePosY / textHeight;
-
-		//Top right
-		frame.uvCoords[1].u = (framePosX + frameWidth) / textWidth;
-		frame.uvCoords[1].v = framePosY / textHeight;
-
-		//Bottom right
-		frame.uvCoords[2].u = (framePosX + frameWidth) / textWidth;
-		frame.uvCoords[2].v = (framePosY + frameHeight) / textHeight;
-
-		//Bottom left
-		frame.uvCoords[3].u = framePosX / textWidth;
-		frame.uvCoords[3].v = (framePosY + frameHeight) / textHeight;
 
 		framesCount++;
 
@@ -78,7 +62,7 @@ namespace Animation
 		isRunning = true;
 	}
 
-	AnimationFrame::AnimationFrame* Animation::GetCurrentFrame()
+	UVFrame::UVFrame* Animation::GetCurrentFrame()
 	{
 		return currentFrame;
 	}

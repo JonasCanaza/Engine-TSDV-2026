@@ -122,29 +122,18 @@ namespace Tilemap
 			float tileX = 0.f;
 			float tileY = 0.f;
 
+			//Empieza en 1 porque 0 representa una celda vacia
 			int id = 1;
 
 			for (int i = 0; i < rows; i++)
 			{
 				for (int j = 0; j < columns; j++)
 				{
-					float uvs[8];
-
-					uvs[0] = tileX / textureWidth;
-					uvs[1] = tileY / textureHeight;
-
-					uvs[2] = (tileX + tileWidth) / textureWidth;
-					uvs[3] = tileY / textureHeight;
-
-					uvs[4] = (tileX + tileWidth) / textureWidth;
-					uvs[5] = (tileY + tileHeight) / textureHeight;
-
-					uvs[6] = tileX / textureWidth;
-					uvs[7] = (tileY + tileHeight) / textureHeight;
+					UVFrame::UVFrame uvFrame = UVFrame::UVFrame(tileX, tileY, tileWidth, tileHeight, static_cast<float>(textureWidth), static_cast<float>(textureHeight));
 
 					tileX += tileWidth;
 
-					Tile::Tile* newTile = new Tile::Tile(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, texture, uvs);
+					Tile::Tile* newTile = new Tile::Tile(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, texture, uvFrame);
 					newTile->SetId(id);
 					AddTile(newTile);
 
@@ -185,11 +174,11 @@ namespace Tilemap
 					throw Exceptions::ImportTilemapFailed("Couldnt load data from layer: " + std::to_string(layerCount) + " in: " + tilemapXML);
 				}
 
-				Tile::Tile*** newTileGrid = new Tile::Tile * *[gridHeight];
+				Tile::Tile*** newTileGrid = new Tile::Tile **[gridHeight];
 
 				for (unsigned int i = 0; i < gridHeight; i++)
 				{
-					newTileGrid[i] = new Tile::Tile * [gridWidth]();
+					newTileGrid[i] = new Tile::Tile *[gridWidth]();
 				}
 
 				tileGrid.push_back(newTileGrid);

@@ -12,7 +12,7 @@ namespace Tile
 		Sprite::Sprite* sprite = nullptr;
 
 	public:
-		Tile(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, float uvs[], Animation::Animation* animation = nullptr);
+		Tile(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, UVFrame::UVFrame uvs, Animation::Animation* animation = nullptr);
 
 		int GetId();
 		bool GetIsWalkable();
