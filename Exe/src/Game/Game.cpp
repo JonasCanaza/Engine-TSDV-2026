@@ -14,7 +14,7 @@ namespace Game
 	void Game::OnInit()
 	{
 		triangleInversorMaterial = new Material::Material(renderer, "res/raw/invertedShapeVertexShader.txt"s, "res/raw/invertedShapeFragmentShader.txt"s);
-		Shapes::Figure* triangle = new Shapes::Figure(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), Shapes::FigureType::Square,renderer, triangleInversorMaterial);
+		Shapes::Figure* triangle = new Shapes::Figure(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), Shapes::FigureType::Square, renderer, triangleInversorMaterial);
 
 		textureInversorMaterial = new Material::Material(renderer, "res/raw/invertedSpriteVertexShader.txt"s, "res/raw/invertedSpriteFragmentShader.txt"s);
 
@@ -88,7 +88,7 @@ namespace Game
 			textureInversorMaterial->LoadShader("res/raw/regularSpriteVertexShader.txt"s, "res/raw/regularSpriteFragmentShader.txt"s);
 		}
 
-		if (isPlayerCollidingRock)
+		if (isPlayerCollidingRock && !isDashing)
 		{
 			if (!isPlayerPushing)
 			{
@@ -114,7 +114,10 @@ namespace Game
 			}
 		}
 
-		PushRock(deltaTime);
+		if (isPlayerMoving && !isDashing)
+		{
+			PushRock(deltaTime);
+		}
 
 		PlayerInput(deltaTime);
 
@@ -124,22 +127,6 @@ namespace Game
 		{
 			entities[i]->Update(deltaTime);
 		}
-	}
-
-	void Game::OnDeinit()
-	{
-		for (int i = 0; i < entities.size(); i++)
-		{
-			delete entities[i];
-		}
-
-		delete idleAnimation;
-		delete moveAnimation;
-		delete dashAnimation;
-		delete rockCollideAnimation;
-		delete rockIdleAnimation;
-		delete triangleInversorMaterial;
-		delete textureInversorMaterial;
 	}
 
 	void Game::PushRock(float deltaTime)
@@ -165,6 +152,7 @@ namespace Game
 			break;
 
 		default:
+			pushDirection = Vec3::Vec3(0.f, 0.f, 0.f);
 			break;
 		}
 
@@ -244,14 +232,33 @@ namespace Game
 				entity->Translate(0.f, -stepSize.y, 0.f);
 			}
 
+			std::vector<Entity::Entity*> colliders;
 			CollisionManager::CollisionSide collision = CollisionManager::CollisionSide::None;
-			isPlayerCollidingRock = CheckEntityCollision(entity, collision);
+			isPlayerCollidingRock = CheckEntityCollision(entity, collision, colliders);
+
+			bool collidedRock = false;
+
+			for (int i = 0; i < colliders.size(); i++)
+			{
+				if (colliders[i] == rock)
+				{
+					collidedRock = true;
+					break;
+				}
+			}
+
+			if (!collidedRock)
+			{
+				collision = CollisionManager::CollisionSide::None;
+				isPlayerCollidingRock = false;
+			}
 			collisionSide = collision;
 		}
 	}
 
-	bool Game::CheckEntityCollision(Entity::Entity* entity, CollisionManager::CollisionSide& collisionSide)
+	bool Game::CheckEntityCollision(Entity::Entity* entity, CollisionManager::CollisionSide& collisionSide, std::vector<Entity::Entity*>& colliders)
 	{
+		bool result = false;
 		for (int i = 0; i < entities.size(); i++)
 		{
 			if (entities[i] == entity || entities[i] == tilemap)
@@ -274,19 +281,21 @@ namespace Game
 					entity->Translate(intersection.x > 0.f ? intersection.x * xDir : 0.f,
 						0.f,
 						0.f);
-					return true;
+					result = true;
+					colliders.push_back(entities[i]);
 				}
 				else
 				{
 					entity->Translate(0.f,
 						intersection.y > 0.f ? intersection.y * yDir : 0.f,
 						0.f);
-					return true;
+					result = true;
+					colliders.push_back(entities[i]);
 				}
 			}
 		}
 
-		return false;
+		return result;
 	}
 
 	void Game::PlayerInput(float deltaTime)
@@ -295,22 +304,28 @@ namespace Game
 		direction.y = 0.f;
 		direction.z = 0.f;
 
+		isPlayerMoving = false;
+
 		if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_W))
 		{
 			direction.y = -1.f;
+			isPlayerMoving = true;
 		}
 		else if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_S))
 		{
 			direction.y = 1.f;
+			isPlayerMoving = true;
 		}
 
 		if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_A))
 		{
 			direction.x = -1.f;
+			isPlayerMoving = true;
 		}
 		else if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_D))
 		{
 			direction.x = 1.f;
+			isPlayerMoving = true;
 		}
 
 		if (!isPlayerPushing)
@@ -351,8 +366,25 @@ namespace Game
 			}
 		}
 
+
 		Vec3::Vec3 movingDir = Vec3::Vec3::GetNormalized(direction) * (playerSpeed * deltaTime);
 		MoveEntity(player, movingDir);
+	}
+
+	void Game::OnDeinit()
+	{
+		for (int i = 0; i < entities.size(); i++)
+		{
+			delete entities[i];
+		}
+
+		delete idleAnimation;
+		delete moveAnimation;
+		delete dashAnimation;
+		delete rockCollideAnimation;
+		delete rockIdleAnimation;
+		delete triangleInversorMaterial;
+		delete textureInversorMaterial;
 	}
 
 	Game::~Game()

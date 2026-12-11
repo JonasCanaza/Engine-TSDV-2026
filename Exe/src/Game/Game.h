@@ -55,13 +55,14 @@ namespace Game
 
 		void OnInit() override;
 		void OnUpdate(float deltaTime) override;
-		void OnDeinit() override;
 
 		void MoveEntity(Entity::Entity* entity, Vec3::Vec3 newPos);
 		void PushRock(float deltaTime);
 		void HandleCollisions(Entity::Entity* entity);
-		bool CheckEntityCollision(Entity::Entity* entity, CollisionManager::CollisionSide& collisionSide);
+		bool CheckEntityCollision(Entity::Entity* entity, CollisionManager::CollisionSide& collisionSide, std::vector<Entity::Entity*>&colliders);
 		void PlayerInput(float deltaTime);
+
+		void OnDeinit() override;
 
 		~Game();
 	};
