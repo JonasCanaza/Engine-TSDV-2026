@@ -1,14 +1,14 @@
 # Canaza_Laure_Engine
 
-Modular 2D game engine developed in **C++** on **OpenGL 3.3 Core**, compiled as a dynamic library (`ENGINE_API`). It implements a programmable rendering pipeline with support for custom user-authored shaders, quaternion-based entity transformations, *sprite sheet* animations, multi-layer Tiled (`.tmx`) tilemaps, state-based input management, and both AABB and $O(1)$ grid-based collision detection.
+Modular 2D game engine developed in **C++** on **OpenGL 3.3 Core**, compiled as a dynamic library (`ENGINE_API`). It implements a programmable rendering pipeline with support for custom user-authored shaders, quaternion-based entity transformations, *sprite sheet* animations and multi-layer Tiled (`.tmx`) tilemaps.
 
 ---
 
 ## Key Features
 
-- **Rendering Pipeline (OpenGL 3.3 Core):** Buffer management (`VAO`, `VBO`, and `EBO`) with an interleaved vertex layout (`vec3` position, `vec4` RGBA color, `vec2` UV coordinates), 2D orthographic projection, and transparency support via *Alpha Blending* (`GL_SRC_ALPHA`, `GL_ONE_MINUS_SRC_ALPHA`).
+- **Rendering Pipeline (OpenGL 3.3 Core):** Buffer management (`VAO`, `VBO`, and `EBO`) with a vertex layout (`vec3` position, `vec4` RGBA color, `vec2` UV coordinates), 2D orthographic projection, and transparency support via *Alpha Blending* (`GL_SRC_ALPHA`, `GL_ONE_MINUS_SRC_ALPHA`).
 - **Custom Shaders & Materials:** Dynamic compilation and linking of GLSL *Vertex* and *Fragment Shaders*, *uniform* location caching (`model`, `view`, `projection`), and support for user-written shaders loaded from external files or source strings through shared or entity-owned `Material` instances.
-- **Tiled (`.tmx`) Tilemaps & Grid Collision:** Parsing of multi-layer `.tmx` maps via **TinyXML2** (CSV layer data, tilesets, and custom tile properties), automatic tileset UV slicing, and $O(1)$ spatial grid-based collision detection.
+- **Tiled (`.tmx`) Tilemaps & Grid Collision:** Parsing of multi-layer `.tmx` maps via **TinyXML2** (CSV layer data, tilesets, and custom tile properties), automatic tileset UV slicing, and grid-based collision detection.
 - **Textures & Mipmapping:** Image loading in `RGB`, `RGBA`, `RED`, and `ALPHA` formats via `stb_image`, featuring automatic mipmap generation (`glGenerateMipmap`), trilinear filtering (`GL_LINEAR_MIPMAP_LINEAR`), and memory alignment handling (`GL_UNPACK_ALIGNMENT`).
 - **2D Sprite Sheet Animation:** Frame slicing via normalized UV coordinates (`UVFrame`), cycle duration timing with delta-time remainder preservation, and dynamic runtime `VBO` updates.
 - **Entity & Transform System (TRS):** `Entity` -> `Entity2D` -> `Shape` / `Sprite` / `Tile` hierarchy with global transformation matrices, quaternion rotations (`glm::quat`), and automatic bounding volume recalculation.
@@ -27,7 +27,7 @@ Modular 2D game engine developed in **C++** on **OpenGL 3.3 Core**, compiled as 
 | **`Entity` / `Entity2D`** | Base classes managing color state, TRS transformations (`Translate`, `Rotate`, `Scale`), matrix updates, material ownership, and AABB calculation. |
 | **`Shape` / `Shapes`** | 2D geometric primitives (such as `Triangle`) rendered using per-vertex colors or custom shaders. |
 | **`Sprite`** | Textured quad entity supporting color tinting, custom UV regions, custom shaders, and frame-based animations. |
-| **`Tilemap` / `Tile`** | `.tmx` map importer and renderer supporting multiple tile layers, custom tile properties, and $O(1)$ grid-based collision queries. |
+| **`Tilemap` / `Tile`** | `.tmx` map importer and renderer supporting multiple tile layers, custom tile properties, and grid-based collision queries. |
 | **`TextureImporter`** | Image file decoding from disk with `stb_image` and GPU texture upload through the `Renderer`. |
 | **`Animation` / `UVFrame`** | Management of normalized UV frame sequences, playback timers, and animation cycle resets. |
 | **`CollisionManager`** | AABB collision queries between entities (boolean overlap, penetration depth, and collision side detection). |
