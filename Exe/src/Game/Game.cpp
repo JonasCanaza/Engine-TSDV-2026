@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "Modules/Input/input.h"
+#include "Vec3.h"
 
 namespace Game
 {
@@ -11,11 +12,11 @@ namespace Game
 
 	}
 
+	float textWidth = 400;
+	float textHeight = 256;
+
 	void Game::OnInit()
 	{
-		float textWidth = 400;
-		float textHeight = 256;
-
 		idleAnimation = new Animation::Animation();
 		idleAnimation->AddFrame(0.f, 0.f, 15.f, 15.f, textWidth, textHeight, 10.75f, true);
 
@@ -60,26 +61,30 @@ namespace Game
 		{
 			player->ChangeAnimation(moveRightAnimation);
 			moveRightAnimation->RunAnimation();
+			lastDirection = direction;
 		}
 		else if (direction.x < -0.5f)
 		{
 			player->ChangeAnimation(moveLeftAnimation);
 			moveLeftAnimation->RunAnimation();
+			lastDirection = direction;
 		}
 		else if (direction.y > 0.5f)
 		{
 			player->ChangeAnimation(moveDownAnimation);
 			moveDownAnimation->RunAnimation();
+			lastDirection = direction;
 		}
 		else if (direction.y < -0.5f)
 		{
 			player->ChangeAnimation(moveUpAnimation);
 			moveUpAnimation->RunAnimation();
+			lastDirection = direction;
 		}
 		else
 		{
-			player->ChangeAnimation(idleAnimation);
-			idleAnimation->RunAnimation();
+			//player->ChangeAnimation(idleAnimation);
+			//idleAnimation->RunAnimation();
 		}
 
 		PlayerInput(deltaTime);
@@ -90,6 +95,8 @@ namespace Game
 		{
 			entities[i]->Update(deltaTime);
 		}
+
+		MoveBullets(deltaTime);
 	}
 
 	void Game::PushRock(float deltaTime)
@@ -123,6 +130,17 @@ namespace Game
 		{
 			pushDirection = pushDirection * pushForce;
 			rock->Translate(pushDirection.x * deltaTime, pushDirection.y * deltaTime, pushDirection.z * deltaTime);
+		}
+	}
+
+	void Game::MoveBullets(float deltaTime)
+	{
+		for (int i = 0; i < bullets.size(); i++)
+		{
+			bullets[i]->Update(deltaTime);
+			Vec3::Vec3 direction = bullets[i]->direction;
+			Vec3::Vec3 move = direction * bulletSpeed * deltaTime;
+			bullets[i]->Translate(move.x, move.y, move.z);
 		}
 	}
 
@@ -194,28 +212,6 @@ namespace Game
 			{
 				entity->Translate(0.f, -stepSize.y, 0.f);
 			}
-
-			std::vector<Entity::Entity*> colliders;
-			CollisionManager::CollisionSide collision = CollisionManager::CollisionSide::None;
-			isPlayerCollidingRock = CheckEntityCollision(entity, collision, colliders);
-
-			bool collidedRock = false;
-
-			for (int i = 0; i < colliders.size(); i++)
-			{
-				if (colliders[i] == rock)
-				{
-					collidedRock = true;
-					break;
-				}
-			}
-
-			if (!collidedRock)
-			{
-				collision = CollisionManager::CollisionSide::None;
-				isPlayerCollidingRock = false;
-			}
-			collisionSide = collision;
 		}
 	}
 
@@ -291,13 +287,52 @@ namespace Game
 			isPlayerMoving = true;
 		}
 
+		if (input->GetIsKeyPressed(EngineInput::ENGINE_KEY_SPACE))
+		{
+			SpawnBullet();
+		}
+
 		Vec3::Vec3 movingDir = Vec3::Vec3::GetNormalized(direction) * (playerSpeed * deltaTime);
 		MoveEntity(player, movingDir);
+	}
 
-		if (true)
+	void Game::SpawnBullet()
+	{
+
+		Animation::Animation* newIdleAnimation = new Animation::Animation();
+
+		if (lastDirection.x > 0.5f)
 		{
-
+			newIdleAnimation->AddFrame(346.f, 101.f, 5.f, 5.f, textWidth, textHeight, 10.75f, false);
 		}
+		else if (lastDirection.x < -0.5f)
+		{
+			newIdleAnimation->AddFrame(322.f, 107.f, 10.f, 5.f, textWidth, textHeight, 10.75f, false);
+		}
+		else if (lastDirection.y > 0.5f)
+		{
+			newIdleAnimation->AddFrame(322.f, 107.f, 10.f, 5.f, textWidth, textHeight, 10.75f, false);
+		}
+		else if (lastDirection.y < -0.5f)
+		{
+			newIdleAnimation->AddFrame(322.f, 107.f, 10.f, 5.f, textWidth, textHeight, 10.75f, false);
+		}
+		else
+		{
+			newIdleAnimation->AddFrame(322.f, 107.f, 10.f, 5.f, textWidth, textHeight, 10.75f, false);
+		}
+
+		Vec3::Vec3 playerPos = player->GetPosition();
+		playerPos = playerPos + lastDirection * bulletSpawnDistance;
+
+		Bullet* bullet = new Bullet(lastDirection.GetNormalized(lastDirection), glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/NES - Battle City JPN - General Sprites.png", textWidth, textHeight, ColorFormat::ColorFormat::RGBA, newIdleAnimation);
+		bullet->Translation(playerPos.x, playerPos.y, playerPos.z);
+		bullet->Scale(15, 15, 1.f);
+
+		bullet->ChangeAnimation(newIdleAnimation);
+		newIdleAnimation->RunAnimation();
+
+		bullets.push_back(bullet);
 	}
 
 	void Game::OnDeinit()
@@ -307,12 +342,16 @@ namespace Game
 			delete entities[i];
 		}
 
+		for (int i = 0; i < bullets.size(); i++)
+		{
+			delete bullets[i];
+		}
+
 		delete idleAnimation;
 		delete moveUpAnimation;
 		delete moveDownAnimation;
 		delete moveLeftAnimation;
 		delete moveRightAnimation;
-		delete rockIdleAnimation;
 	}
 
 	Game::~Game()

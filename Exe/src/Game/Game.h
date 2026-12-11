@@ -14,6 +14,8 @@
 
 #include <string>
 
+#include "bullet.h"
+
 using namespace std;
 
 namespace Game
@@ -24,7 +26,12 @@ namespace Game
 		std::vector<Entity::Entity*> entities;
 		Tilemap::Tilemap* tilemap = nullptr;
 
+		std::vector<Bullet*> bullets;
+
 		const float playerSpeed = 300;
+
+		float bulletSpawnDistance = 50;
+		float bulletSpeed = 800;
 
 		Sprite::Sprite* player;
 		Sprite::Sprite* rock;
@@ -42,8 +49,6 @@ namespace Game
 		Animation::Animation* moveRightAnimation = nullptr;
 		Animation::Animation* moveDownAnimation = nullptr;
 
-		Animation::Animation* rockIdleAnimation = nullptr;
-
 		bool isDashing = false;
 
 	public:
@@ -54,9 +59,11 @@ namespace Game
 
 		void MoveEntity(Entity::Entity* entity, Vec3::Vec3 newPos);
 		void PushRock(float deltaTime);
+		void MoveBullets(float deltaTime);
 		void HandleCollisions(Entity::Entity* entity);
-		bool CheckEntityCollision(Entity::Entity* entity, CollisionManager::CollisionSide& collisionSide, std::vector<Entity::Entity*>&colliders);
+		bool CheckEntityCollision(Entity::Entity* entity, CollisionManager::CollisionSide& collisionSide, std::vector<Entity::Entity*>& colliders);
 		void PlayerInput(float deltaTime);
+		void SpawnBullet();
 
 		void OnDeinit() override;
 
