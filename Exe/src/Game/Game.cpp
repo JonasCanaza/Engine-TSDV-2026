@@ -20,8 +20,8 @@ namespace Game
 		idleAnimation->AddFrame(0.f, 0.f, 15.f, 15.f, textWidth, textHeight, 10.75f, true);
 
 		Sprite::Sprite* playerSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/NES - Battle City JPN - General Sprites.png", textWidth, textHeight, ColorFormat::ColorFormat::RGBA, idleAnimation);
-		playerSprite->Scale(100.0f, 100.0f, 1.0f);
-		playerSprite->Translation(900.0f, 300.0f, 0.0f);
+		playerSprite->Scale(75.0f, 75.0f, 1.0f);
+		playerSprite->Translation(850.0f, 400.0f, 0.0f);
 
 		moveUpAnimation = new Animation::Animation();
 		moveUpAnimation->AddFrame(0.f, 0.f, 15.f, 15.f, textWidth, textHeight, 0.75f, true);
@@ -44,8 +44,8 @@ namespace Game
 		idleAnimation->RunAnimation();
 
 		Tilemap::Tilemap* tilemap = new Tilemap::Tilemap(glm::mat4(1.0f), renderer);
-		tilemap->Translate(100.f, 100.f, 0.f);
-		tilemap->Scale(1.f, 1.f, 1.f);
+		tilemap->Translate(-120.f, -200.f, 0.f);
+		tilemap->Scale(5.f, 5.f, 1.f);
 		tilemap->ImportTilemap("res/raw/tilemap.tmx", "res/assets/NES - Battle City JPN - General Sprites.png", textImporter);
 
 		this->tilemap = tilemap;
