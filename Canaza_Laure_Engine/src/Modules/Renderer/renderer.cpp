@@ -95,7 +95,7 @@ namespace Renderer
 	{
 		Model model;
 
-		model.verticesCount = vertices.size() / 9;
+		model.verticesCount = vertices.size() / stride;
 		model.indexCount = indexes.size();
 
 		glGenVertexArrays(1, &model.VAO);
@@ -110,13 +110,13 @@ namespace Renderer
 		glBufferData(GL_ELEMENT_ARRAY_BUFFER, model.indexCount * sizeof(unsigned int), indexes.data(), GL_STATIC_DRAW);
 
 		glEnableVertexAttribArray(0);
-		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 9, (void*)0);
+		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * stride, (void*)0);
 
 		glEnableVertexAttribArray(1);
-		glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 9, (void*)(3 * sizeof(float)));
+		glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, sizeof(float) * stride, (void*)(3 * sizeof(float)));
 
 		glEnableVertexAttribArray(2);
-		glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 9, (void*)(7 * sizeof(float)));
+		glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(float) * stride, (void*)(7 * sizeof(float)));
 
 		glBindVertexArray(0);
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
@@ -249,7 +249,7 @@ namespace Renderer
 		return texture;
 	}
 
-	void Renderer::UpdateVBO(unsigned int VBO, std::vector<float>& vertices)
+	void Renderer::UpdateVBO(unsigned int VBO, const std::vector<float>& vertices)
 	{
 		glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
@@ -269,6 +269,15 @@ namespace Renderer
 		glDeleteBuffers(1, &model.EBO);
 	}
 
+	void Renderer::DestroyTexture(unsigned int id)
+	{
+		glDeleteTextures(1, &id);
+	}
+
+	int Renderer::GetStride()
+	{
+		return stride;
+	}
 
 	Renderer::~Renderer()
 	{

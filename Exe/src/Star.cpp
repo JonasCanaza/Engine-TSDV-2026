@@ -4,8 +4,8 @@
 
 Star::Star(glm::mat4 globalTRS, Renderer::Renderer* renderer)
 {
-	this->triangle1 = new Shapes::Triangle(globalTRS, glm::vec4(1, 0, 0, 1), renderer);
-	this->triangle2 = new Shapes::Triangle(globalTRS, glm::vec4(1, 0, 0, 1), renderer);
+	this->triangle1 = new Shapes::Figure(globalTRS, glm::vec4(1, 0, 0, 1), Shapes::FigureType::Triangle, renderer);
+	this->triangle2 = new Shapes::Figure(globalTRS, glm::vec4(1, 0, 0, 1), Shapes::FigureType::Triangle, renderer);
 
 	triangle1->Translate(300, 500, 0);
 	triangle2->Translate(300, 410, 0);

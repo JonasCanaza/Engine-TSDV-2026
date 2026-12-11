@@ -13,73 +13,112 @@ namespace Game
 
 	void Game::OnInit()
 	{
-		star = new Star(glm::mat4(1.0f), renderer);
+		triangleInversorMaterial = new Material::Material(renderer, "res/raw/invertedShapeVertexShader.txt"s, "res/raw/invertedShapeFragmentShader.txt"s);
+		Shapes::Figure* triangle = new Shapes::Figure(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), Shapes::FigureType::Square, renderer, triangleInversorMaterial);
 
-		glm::vec3 startPos = glm::vec3(1400.0f, 300.0f, 0.0f);
-		Flipper* flipper = new Flipper(glm::mat4(1.0f), startPos, renderer);
+		textureInversorMaterial = new Material::Material(renderer, "res/raw/invertedSpriteVertexShader.txt"s, "res/raw/invertedSpriteFragmentShader.txt"s);
 
-		Sprite::Sprite* sprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/Armature_Drop_00.png", 1099, 1453, ColorFormat::ColorFormat::RGBA);
-
-		sprite->Scale(300.0f, 300.0f, 1.0f);
-		sprite->Rotate(0.f, 1.f, 0.f, 180.f);
-		sprite->Translation(400.0f, 300.0f, 0.0f);
+		triangle->Scale(100.f, 100.f, 1.f);
+		triangle->Translation(900.f, 300.f, 0.f);
 
 		idleAnimation = new Animation::Animation();
-		idleAnimation->AddFrame(0.f, 0.f, 48.f, 48.f, 192, 864, 0.75f);
-		idleAnimation->AddFrame(48.f, 0.f, 48.f, 48.f, 192, 864, 0.75f);
-		idleAnimation->AddFrame(96.f, 0.f, 48.f, 48.f, 192, 864, 0.75f);
-		idleAnimation->AddFrame(144.f, 0.f, 48.f, 48.f, 192, 864, 0.75f);
+		idleAnimation->AddFrame(0.f, 0.f, 35.f, 41.f, 646, 473, 10.75f, true);
 
-		Sprite::Sprite* anim = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/Spritesheets/Wizard-sheet.png", 192, 864, ColorFormat::ColorFormat::RGBA, idleAnimation);
-		anim->Scale(300.0f, 300.0f, 1.0f);
-		anim->Translation(900.0f, 300.0f, 0.0f);
+		Sprite::Sprite* playerSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/Spritesheets/Knuckles_Sprite_Sheet.png", 646, 473, ColorFormat::ColorFormat::RGBA, textureInversorMaterial, idleAnimation);
+		playerSprite->Scale(100.0f, 100.0f, 1.0f);
+		playerSprite->Translation(900.0f, 300.0f, 0.0f);
 
-		Sprite::Sprite* anim2 = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/Spritesheets/Wizard-sheet.png", 192, 864, ColorFormat::ColorFormat::RGBA, idleAnimation);
-		anim2->Scale(300.0f, 300.0f, 1.0f);
-		anim2->Translation(1200.0f, 300.0f, 0.0f);
+		rockIdleAnimation = new Animation::Animation();
+		rockIdleAnimation->AddFrame(75.f, 15.f, 84.f, 65.f, 244, 207, 10.75f, true);
+		rockIdleAnimation->RunAnimation();
 
-		downAnimation = new Animation::Animation();
-		downAnimation->AddFrame(0.f, 192.f, 48.f, 48.f, 192, 864, 0.75f);
-		downAnimation->AddFrame(48.f, 192.f, 48.f, 48.f, 192, 864, 0.75f);
-		downAnimation->AddFrame(96.f, 192.f, 48.f, 48.f, 192, 864, 0.75f);
-		downAnimation->AddFrame(144.f, 192.f, 48.f, 48.f, 192, 864, 0.75f);
+		Sprite::Sprite* rockSprite = new Sprite::Sprite(glm::mat4(1.0f), glm::vec4(1, 1, 1, 1), renderer, textImporter, "res/assets/Spritesheets/Rock.png", 244, 207, ColorFormat::ColorFormat::RGB, textureInversorMaterial, rockIdleAnimation);
+		rockSprite->Translation(1200.0f, 300.0f, 0.0f);
 
-		upAnimation = new Animation::Animation();
-		upAnimation->AddFrame(0.f, 240.f, 48.f, 48.f, 192, 864, 0.75f);
-		upAnimation->AddFrame(48.f, 240.f, 48.f, 48.f, 192, 864, 0.75f);
-		upAnimation->AddFrame(96.f, 240.f, 48.f, 48.f, 192, 864, 0.75f);
-		upAnimation->AddFrame(144.f, 240.f, 48.f, 48.f, 192, 864, 0.75f);
+		rockSprite->Scale(100.0f, 100.0f, 1.0f);
+		rockSprite->Translation(1200.0f, 300.0f, 0.0f);
 
-		leftAnimation = new Animation::Animation();
-		leftAnimation->AddFrame(0.f, 288.f, 48.f, 48.f, 192, 864, 0.75f);
-		leftAnimation->AddFrame(48.f, 288.f, 48.f, 48.f, 192, 864, 0.75f);
-		leftAnimation->AddFrame(96.f, 288.f, 48.f, 48.f, 192, 864, 0.75f);
-		leftAnimation->AddFrame(144.f, 288.f, 48.f, 48.f, 192, 864, 0.75f);
+		moveAnimation = new Animation::Animation();
+		moveAnimation->AddFrame(335.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
+		moveAnimation->AddFrame(376.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
+		moveAnimation->AddFrame(416.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
+		moveAnimation->AddFrame(454.f, 46.f, 41.f, 41.f, 646, 473, 0.75f, true);
 
-		rightAnimation = new Animation::Animation();
-		rightAnimation->AddFrame(0.f, 336.f, 48.f, 48.f, 192, 864, 0.75f);
-		rightAnimation->AddFrame(48.f, 336.f, 48.f, 48.f, 192, 864, 0.75f);
-		rightAnimation->AddFrame(96.f, 336.f, 48.f, 48.f, 192, 864, 0.75f);
-		rightAnimation->AddFrame(144.f, 336.f, 48.f, 48.f, 192, 864, 0.75f);
+		dashAnimation = new Animation::Animation();
+		dashAnimation->AddFrame(227.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
+		dashAnimation->AddFrame(262.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
+		dashAnimation->AddFrame(295.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
+		dashAnimation->AddFrame(328.f, 129.f, 31.f, 30.f, 646, 473, 0.25f, true);
 
-		player = anim;
-		otherMage = anim2;
-		player->SetColliderScale(Vec3::Vec3(13.f / 48.f, 18.f / 48.f, 1.0f));
-		anim2->SetColliderScale(Vec3::Vec3(13.f / 48.f, 18.f / 48.f, 1.0f));
+		rockCollideAnimation = new Animation::Animation();
+		rockCollideAnimation->AddFrame(426.f, 96.f, 32.f, 35.f, 646, 473, 1.25f, true);
+		rockCollideAnimation->AddFrame(461.f, 96.f, 32.f, 35.f, 646, 473, 1.25f, true);
+		rockCollideAnimation->AddFrame(499.f, 96.f, 32.f, 35.f, 646, 473, 1.25f, true);
+		rockCollideAnimation->AddFrame(531.f, 96.f, 32.f, 35.f, 646, 473, 1.25f, true);
 
-		flipper->Translation(1400.0f, 300.0f, 0.0f);
-		flipper->Scale(300.0f, 300.0f, 1.0f);
+		player = playerSprite;
+		rock = rockSprite;
 
-		this->flipper = flipper;
+		rockSprite->SetColliderScale(Vec3::Vec3(1, 1, 1.0f));
 
-		entities.push_back(flipper);
-		entities.push_back(sprite);
-		entities.push_back(anim);
-		entities.push_back(anim2);
+		idleAnimation->RunAnimation();
+
+		Tilemap::Tilemap* tilemap = new Tilemap::Tilemap(glm::mat4(1.0f), renderer);
+		tilemap->Translate(100.f, 100.f, 0.f);
+		tilemap->Scale(5.f, 5.f, 1.f);
+		tilemap->ImportTilemap("res/raw/tilemap.tmx", "res/assets/tilemap_packed.png", textImporter);
+
+		this->tilemap = tilemap;
+
+		entities.push_back(tilemap);
+		entities.push_back(triangle);
+		entities.push_back(playerSprite);
+		entities.push_back(rockSprite);
 	}
 
 	void Game::OnUpdate(float deltaTime)
 	{
+		if (input->GetIsKeyPressed(EngineInputs::EngineInput::ENGINE_KEY_J))
+		{
+			textureInversorMaterial->LoadShader("res/raw/invertedSpriteVertexShader2.txt"s, "res/raw/invertedSpriteFragmentShader2.txt"s);
+		}
+
+		if (input->GetIsKeyPressed(EngineInputs::EngineInput::ENGINE_KEY_L))
+		{
+			textureInversorMaterial->LoadShader("res/raw/regularSpriteVertexShader.txt"s, "res/raw/regularSpriteFragmentShader.txt"s);
+		}
+
+		if (isPlayerCollidingRock && !isDashing)
+		{
+			if (!isPlayerPushing)
+			{
+				if (player->GetPosition().x > rock->GetPosition().x)
+				{
+					player->Rotation(0.f, 180.f, 0.f, 1.f);
+				}
+				else
+				{
+					player->Rotation(0.f, 0.f, 0.f, 1.f);
+				}
+
+				player->ChangeAnimation(rockCollideAnimation);
+				rockCollideAnimation->RunAnimation();
+				isPlayerPushing = true;
+			}
+		}
+		else
+		{
+			if (isPlayerPushing)
+			{
+				isPlayerPushing = false;
+			}
+		}
+
+		if (isPlayerMoving && !isDashing)
+		{
+			PushRock(deltaTime);
+		}
+
 		PlayerInput(deltaTime);
 
 		HandleCollisions(player);
@@ -88,32 +127,47 @@ namespace Game
 		{
 			entities[i]->Update(deltaTime);
 		}
-
-		star->Update();
 	}
 
-	void Game::OnDeinit()
+	void Game::PushRock(float deltaTime)
 	{
-		for (int i = 0; i < entities.size(); i++)
+		Vec3::Vec3 pushDirection;
+		float pushForce = 50;
+		switch (collisionSide)
 		{
-			delete entities[i];
+		case CollisionManager::CollisionSide::Top:
+			pushDirection = Vec3::Vec3(0.f, 1.f, 0.f);
+			break;
+
+		case CollisionManager::CollisionSide::Bottom:
+			pushDirection = Vec3::Vec3(0.f, -1.f, 0.f);
+			break;
+
+		case CollisionManager::CollisionSide::Left:
+			pushDirection = Vec3::Vec3(1.f, 0.f, 0.f);
+			break;
+
+		case CollisionManager::CollisionSide::Right:
+			pushDirection = Vec3::Vec3(-1.f, 0.f, 0.f);
+			break;
+
+		default:
+			pushDirection = Vec3::Vec3(0.f, 0.f, 0.f);
+			break;
 		}
 
-		delete flipper;
-
-		delete idleAnimation;
-		delete upAnimation;
-		delete downAnimation;
-		delete leftAnimation;
-		delete rightAnimation;
-		delete star;
+		if (pushDirection.x != 0 || pushDirection.y != 0 || pushDirection.z != 0)
+		{
+			pushDirection = pushDirection * pushForce;
+			rock->Translate(pushDirection.x * deltaTime, pushDirection.y * deltaTime, pushDirection.z * deltaTime);
+		}
 	}
 
 	void Game::HandleCollisions(Entity::Entity* entity)
 	{
 		for (int i = 0; i < entities.size(); i++)
 		{
-			if (entities[i] == entity)
+			if (entities[i] == entity || entities[i] == tilemap)
 			{
 				continue;
 			}
@@ -164,24 +218,57 @@ namespace Game
 
 		for (int i = 0; i < steps; i++)
 		{
-			entity->Translate(stepSize.x, stepSize.y, stepSize.z);
+			entity->Translate(stepSize.x, 0.f, 0.f);
 
-			CheckEntityCollision(entity);
+			if (tilemap->CheckCollision(entity))
+			{
+				entity->Translate(-stepSize.x, 0.f, 0.f);
+			}
+
+			entity->Translate(0.f, stepSize.y, 0.f);
+
+			if (tilemap->CheckCollision(entity))
+			{
+				entity->Translate(0.f, -stepSize.y, 0.f);
+			}
+
+			std::vector<Entity::Entity*> colliders;
+			CollisionManager::CollisionSide collision = CollisionManager::CollisionSide::None;
+			isPlayerCollidingRock = CheckEntityCollision(entity, collision, colliders);
+
+			bool collidedRock = false;
+
+			for (int i = 0; i < colliders.size(); i++)
+			{
+				if (colliders[i] == rock)
+				{
+					collidedRock = true;
+					break;
+				}
+			}
+
+			if (!collidedRock)
+			{
+				collision = CollisionManager::CollisionSide::None;
+				isPlayerCollidingRock = false;
+			}
+			collisionSide = collision;
 		}
 	}
 
-	bool Game::CheckEntityCollision(Entity::Entity* entity)
+	bool Game::CheckEntityCollision(Entity::Entity* entity, CollisionManager::CollisionSide& collisionSide, std::vector<Entity::Entity*>& colliders)
 	{
+		bool result = false;
 		for (int i = 0; i < entities.size(); i++)
 		{
-			if (entities[i] == entity)
+			if (entities[i] == entity || entities[i] == tilemap)
 			{
 				continue;
 			}
 
 			Vec3::Vec3 intersection;
 
-			if (collisionManager->AreColliding(entity, entities[i], intersection))
+			if (collisionManager->AreColliding(entity, entities[i], intersection, collisionSide))
 			{
 				Vec3::Vec3 playerPos = entity->GetAABBPos();
 				Vec3::Vec3 colliderPos = entities[i]->GetAABBPos();
@@ -194,19 +281,21 @@ namespace Game
 					entity->Translate(intersection.x > 0.f ? intersection.x * xDir : 0.f,
 						0.f,
 						0.f);
-					return true;
+					result = true;
+					colliders.push_back(entities[i]);
 				}
 				else
 				{
 					entity->Translate(0.f,
 						intersection.y > 0.f ? intersection.y * yDir : 0.f,
 						0.f);
-					return true;
+					result = true;
+					colliders.push_back(entities[i]);
 				}
 			}
 		}
 
-		return false;
+		return result;
 	}
 
 	void Game::PlayerInput(float deltaTime)
@@ -215,47 +304,87 @@ namespace Game
 		direction.y = 0.f;
 		direction.z = 0.f;
 
+		isPlayerMoving = false;
+
 		if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_W))
 		{
 			direction.y = -1.f;
+			isPlayerMoving = true;
 		}
 		else if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_S))
 		{
 			direction.y = 1.f;
+			isPlayerMoving = true;
 		}
 
 		if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_A))
 		{
 			direction.x = -1.f;
+			isPlayerMoving = true;
 		}
 		else if (input->GetIsKeyDown(EngineInputs::EngineInput::ENGINE_KEY_D))
 		{
 			direction.x = 1.f;
+			isPlayerMoving = true;
 		}
 
-		if (direction.x > 0.5f)
+		if (!isPlayerPushing)
 		{
-			player->ChangeAnimation(rightAnimation);
+			if (input->GetIsKeyPressed(EngineInputs::EngineInput::ENGINE_KEY_SPACE))
+			{
+				if (!isDashing)
+				{
+					player->ChangeAnimation(dashAnimation);
+					dashAnimation->RunAnimation();
+					isDashing = true;
+				}
+				else
+				{
+					isDashing = false;
+				}
+			}
+
+			if (!isDashing)
+			{
+				if (direction.x > 0.5f)
+				{
+					player->Rotation(0.f, 0.f, 0.f, 1.f);
+					player->ChangeAnimation(moveAnimation);
+					moveAnimation->RunAnimation();
+				}
+				else if (direction.x < -0.5f)
+				{
+					player->Rotation(0.f, 180.f, 0.f, 1.f);
+					player->ChangeAnimation(moveAnimation);
+					moveAnimation->RunAnimation();
+				}
+				else
+				{
+					player->ChangeAnimation(idleAnimation);
+					moveAnimation->RunAnimation();
+				}
+			}
 		}
-		else if (direction.x < -0.5f)
-		{
-			player->ChangeAnimation(leftAnimation);
-		}
-		else if (direction.y > 0.5f)
-		{
-			player->ChangeAnimation(downAnimation);
-		}
-		else if (direction.y < -0.5f)
-		{
-			player->ChangeAnimation(upAnimation);
-		}
-		else
-		{
-			player->ChangeAnimation(idleAnimation);
-		}
+
 
 		Vec3::Vec3 movingDir = Vec3::Vec3::GetNormalized(direction) * (playerSpeed * deltaTime);
 		MoveEntity(player, movingDir);
+	}
+
+	void Game::OnDeinit()
+	{
+		for (int i = 0; i < entities.size(); i++)
+		{
+			delete entities[i];
+		}
+
+		delete idleAnimation;
+		delete moveAnimation;
+		delete dashAnimation;
+		delete rockCollideAnimation;
+		delete rockIdleAnimation;
+		delete triangleInversorMaterial;
+		delete textureInversorMaterial;
 	}
 
 	Game::~Game()

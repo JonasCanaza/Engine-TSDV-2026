@@ -2,9 +2,11 @@
 
 #include "ShaderProgram/shader_program.h"
 
+#include "Defines/dll_define.h"
+
 namespace Material
 {
-	class Material
+	class ENGINE_API Material
 	{
 	private:
 
@@ -20,8 +22,12 @@ namespace Material
 
 	public:
 		Material(Renderer::Renderer* renderer, const char* vertexShaderSource = basicVertexShaderSource, const char* fragmentShaderSource = basicFragmentShaderSource);
+		Material(Renderer::Renderer* renderer, std::string vertexShaderPath, std::string fragmentShaderPath);
+
+		std::string GetShaderSourceFromFile(std::string filePath);
 
 		void LoadShader(const char* vertexShaderSource, const char* fragmentShaderSource);
+		void LoadShader(std::string vertexShaderSourcePath, std::string fragmentShaderSourcePath);
 
 		ShaderProgram::ShaderProgram* GetShader();
 		unsigned int GetModelLocation();

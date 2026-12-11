@@ -1,14 +1,14 @@
 #pragma once
 
-#include "Modules/Animation/uv_coords.h"
+#include "UVCoords/uv_coords.h"
 #include "Defines/dll_define.h"
 
-namespace AnimationFrame
+namespace UVFrame
 {
-	struct ENGINE_API AnimationFrame
+	class ENGINE_API UVFrame
 	{
 		const static int quadVerticesAmount = 4;
 
-		UVCoords::UVCoords uvCoords[quadVerticesAmount] = {};
+		UVCoords uvCoords[quadVerticesAmount] = {};
 	};
 }

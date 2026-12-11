@@ -2,20 +2,31 @@
 
 #include "Modules/Shape/shape.h"
 
+#include <map>
+
 namespace Shapes
 {
-	class ENGINE_API Triangle : public Shape::Shape
+	enum class FigureType
+	{
+		Triangle,
+		Square
+	};
+
+	class ENGINE_API Figure : public Shape::Shape
 	{
 	private:
 
 	public:
-		Triangle(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer);
-		Triangle(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, Material::Material* material);
+		Figure(glm::mat4 globalTRS, glm::vec4 color, FigureType figureType, Renderer::Renderer* renderer);
+		Figure(glm::mat4 globalTRS, glm::vec4 color, FigureType figureType, Renderer::Renderer* renderer, Material::Material* material);
+
+		std::vector<float> GetFigureVertices(FigureType figureType);
+		std::vector<unsigned int> GetFigureIndexes(FigureType figureType);
 
 		void Update(float deltaTime) override;
 		void Draw() override;
 
-		~Triangle();
+		~Figure();
 	};
 }
 

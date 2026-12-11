@@ -43,29 +43,72 @@ namespace Sprite
 2,3,0
 	};
 
-	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation) : Entity2D(globalTRS, color, renderer, rectangleVerticesObj, rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Animation::Animation* animation, UVFrame::UVFrame uvs) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs, renderer), rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
 	{
 		texture = textImporter->ImportTexture(path, width, height, format);
-
+		ownsTexture = true;
 		this->animation = animation;
 	}
 
-	void Sprite::AddFrame(float framePosX, float framePosY, float frameWidth, float frameHeight, float textWidth, float textHeight, float durationInSeconds)
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, TextureImporter::TextureImporter* textImporter, const char path[], int width, int height, ColorFormat::ColorFormat format, Material::Material* material, Animation::Animation* animation, UVFrame::UVFrame uvs) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs, renderer), rectangleIndexesObj, material)
+	{
+		texture = textImporter->ImportTexture(path, width, height, format);
+		ownsTexture = true;
+		this->animation = animation;
+	}
+
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, UVFrame::UVFrame uvs, Animation::Animation* animation) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs, renderer), rectangleIndexesObj, vertexShaderSource, fragmentShaderSource)
+	{
+		this->texture = texture;
+		this->animation = animation;
+	}
+
+	Sprite::Sprite(glm::mat4 globalTRS, glm::vec4 color, Renderer::Renderer* renderer, int texture, UVFrame::UVFrame uvs, Material::Material* material, Animation::Animation* animation) : Entity2D(globalTRS, color, renderer, GetUVUpdatedVBO(uvs, renderer), rectangleIndexesObj, material)
+	{
+		this->texture = texture;
+		this->animation = animation;
+	}
+
+	void Sprite::SetUVs(UVFrame::UVFrame uvs)
+	{
+		vertices = GetUVUpdatedVBO(uvs, renderer);
+		renderer->UpdateVBO(model.VBO, vertices);
+	}
+
+	const std::vector<float> Sprite::GetUVUpdatedVBO(UVFrame::UVFrame uvs, Renderer::Renderer* rendererReference)
+	{
+		std::vector<float> auxVec = std::vector<float>(rectangleVerticesObj);
+
+		int stride = rendererReference->GetStride();
+
+		for (int i = 0; i < 4; i++)
+		{
+			auxVec[7 + i * stride] = uvs.uvCoords[i].u;
+			auxVec[8 + i * stride] = uvs.uvCoords[i].v;
+		}
+
+		return auxVec;
+	}
+
+	void Sprite::AddFrame(float framePosX, float framePosY, float frameWidth, float frameHeight, float textWidth, float textHeight, float durationInSeconds, bool loops)
 	{
 		if (animation == nullptr)
 		{
 			animation = new Animation::Animation();
+			ownsAnimation = true;
 		}
 
-		animation->AddFrame(framePosX, framePosY, frameWidth, frameHeight, textWidth, textHeight, durationInSeconds);
+		animation->AddFrame(framePosX, framePosY, frameWidth, frameHeight, textWidth, textHeight, durationInSeconds, loops);
 	}
 
-	void Sprite::ChangeSprite(AnimationFrame::AnimationFrame* animationFrame)
+	void Sprite::ChangeSprite(UVFrame::UVFrame* animationFrame)
 	{
+		int stride = renderer->GetStride();
+
 		for (int i = 0; i < 4; i++)
 		{
-			vertices[9 * i + 7] = animationFrame->uvCoords[i].u;
-			vertices[9 * i + 8] = animationFrame->uvCoords[i].v;
+			vertices[stride * i + 7] = animationFrame->uvCoords[i].u;
+			vertices[stride * i + 8] = animationFrame->uvCoords[i].v;
 		}
 
 		renderer->UpdateVBO(model.VBO, vertices);
@@ -73,12 +116,25 @@ namespace Sprite
 
 	void Sprite::ChangeAnimation(Animation::Animation* newAnimation)
 	{
+		if (animation == newAnimation)
+		{
+			return;
+		}
+
 		if (animation != newAnimation)
 		{
 			if (animation != nullptr)
 			{
 				animation->Restart();
 			}
+
+			if (ownsAnimation)
+			{
+				delete animation;
+				ownsAnimation = false;
+			}
+
+			currentFrame = nullptr;
 			animation = newAnimation;
 		}
 	}
@@ -89,7 +145,7 @@ namespace Sprite
 		{
 			animation->Update(deltaTime);
 
-			AnimationFrame::AnimationFrame* animationCurrentFrame = animation->GetCurrentFrame();
+			UVFrame::UVFrame* animationCurrentFrame = animation->GetCurrentFrame();
 
 			if (animationCurrentFrame != currentFrame)
 			{
@@ -108,6 +164,14 @@ namespace Sprite
 
 	Sprite::~Sprite()
 	{
+		if (ownsAnimation)
+		{
+			delete animation;
+		}
 
+		if (ownsTexture)
+		{
+			renderer->DestroyTexture(texture);
+		}
 	}
 }

@@ -33,6 +33,8 @@ namespace Renderer
 		glm::mat4 view;
 		glm::mat4 projection;
 
+		const int stride = 9;
+
 	public:
 		Renderer(Window::Window* window);
 
@@ -46,9 +48,12 @@ namespace Renderer
 		unsigned int CreateShaderProgram(const char* vertexShaderSource, const char* fragmentShaderSource);
 		unsigned int CreateUniformLocation(unsigned int shader, const char name[]);
 		unsigned int CreateTexture(int width, int height, ColorFormat::ColorFormat format, unsigned char* data);
-		void UpdateVBO(unsigned int VBO, std::vector<float>& vertices);
+		void UpdateVBO(unsigned int VBO, const std::vector<float>& vertices);
 		void DestroyShader(unsigned int shaderProgram);
 		void DestroyModel(Model& model);
+		void DestroyTexture(unsigned int id);
+
+		int GetStride();
 
 		~Renderer();
 	};
