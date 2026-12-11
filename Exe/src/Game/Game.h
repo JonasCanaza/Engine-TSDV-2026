@@ -22,8 +22,6 @@ namespace Game
 	{
 	private:
 		std::vector<Entity::Entity*> entities;
-		Star* star = nullptr;
-		Flipper* flipper = nullptr;
 		Tilemap::Tilemap* tilemap = nullptr;
 
 		const float playerSpeed = 300;
@@ -32,7 +30,6 @@ namespace Game
 		Material::Material* textureInversorMaterial;
 
 		Sprite::Sprite* player;
-		Sprite::Sprite* rock;
 
 		Vec3::Vec3 direction;
 		Vec3::Vec3 lastDirection;
@@ -44,9 +41,6 @@ namespace Game
 		Animation::Animation* idleAnimation = nullptr;
 		Animation::Animation* moveAnimation = nullptr;
 		Animation::Animation* dashAnimation = nullptr;
-		Animation::Animation* rockCollideAnimation = nullptr;
-
-		Animation::Animation* rockIdleAnimation = nullptr;
 
 		bool isDashing = false;
 
